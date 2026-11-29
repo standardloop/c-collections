@@ -391,6 +391,54 @@ bool * BoolInit(bool value)
 
 ---
 
+### NullPrint
+
+```cpp
+void NullPrint(void * value)
+```
+
+---
+
+### NullToString
+
+```cpp
+char * NullToString(void * n)
+```
+
+---
+
+### NullDuplicate
+
+```cpp
+void * NullDuplicate(void * original)
+```
+
+---
+
+### NullHash
+
+```cpp
+u_int32_t NullHash(void * n)
+```
+
+---
+
+### NullEquivalence
+
+```cpp
+bool NullEquivalence(void * n1, void * n2)
+```
+
+---
+
+### NullInit
+
+```cpp
+void * NullInit()
+```
+
+---
+
 ### ListInit
 
 ```cpp
@@ -1383,6 +1431,14 @@ ItemValueOperations ItemValueBoolOperations
 
 ```cpp
 const char SL_COLLECTIONS_TYPE_BOOL
+```
+
+---
+
+### ItemValueNullOperations
+
+```cpp
+ItemValueOperations ItemValueNullOperations
 ```
 
 ---

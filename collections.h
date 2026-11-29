@@ -176,6 +176,22 @@ extern void TestBool();
 /// @endcond
 // ————————— BOOL END —————————
 
+// ————————— NULL START —————————
+extern ItemValueOperations ItemValueNullOperations;
+extern const char SL_COLLECTIONS_TYPE_NULL;
+
+extern void NullPrint(void *value);
+extern char *NullToString(void *n);
+extern void *NullDuplicate(void *original);
+extern u_int32_t NullHash(void *n);
+extern bool NullEquivalence(void *n1, void *n2);
+extern void *NullInit();
+
+/// @cond INTERNAL
+extern void TestNull();
+/// @endcond
+// ————————— NULL END —————————
+
 // ————————— LIST START —————————
 /**
  * @brief The List struct, contains a header for size, capacity, and resizing

@@ -11,21 +11,44 @@
 
 const char SL_COLLECTIONS_TYPE_NULL = 0;
 
-extern void NULLPrint(void *v)
+extern void NullPrint(void *v)
 {
     (void)v;
     printf("null");
 }
 
-extern void *NULLDuplicate(void *v)
+extern void *NullDuplicate(void *v)
 {
     (void)v; // should be NULL
     return NULL;
 }
 
-extern char *NULLToString(void *v)
+extern char *NullToString(void *v)
 {
     (void)v; // should be NULL
-    char *null_str = QuickAllocatedString("null");
-    return null_str;
+    return StringInit("null");
 }
+
+extern u_int32_t NullHash(void *n)
+{
+    (void)n;
+    return 0;
+}
+
+extern bool NullEquivalence(void *n1, void *n2)
+{
+    return n1 == NULL && n2 == NULL;
+}
+
+extern void *NullInit()
+{
+    return NULL;
+}
+
+ItemValueOperations ItemValueNullOperations = {
+    .freeFunction = NULL,
+    .printFunction = NullPrint,
+    .toStringFunction = NullToString,
+    .duplicateFunction = NullDuplicate,
+    .equivalenceFunction = NullEquivalence,
+    .hashFunction = NullHash};
