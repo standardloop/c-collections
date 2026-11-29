@@ -9,12 +9,17 @@
 
 #include "./collections.h"
 
-extern void *DuplicateString(void *original)
+extern char *StringInit(char *value)
+{
+    return (void *)strdup((char *)value);
+}
+
+extern void *StringDuplicate(void *original)
 {
     return (void *)strdup((char *)original);
 }
 
-extern void PrintString(void *value)
+extern void StringPrint(void *value)
 {
     if (value != NULL)
     {
@@ -67,8 +72,8 @@ const char SL_COLLECTIONS_TYPE_STRING = 0;
 
 ItemValueOperations ItemValueStringOperations = {
     .freeFunction = free,
-    .printFunction = PrintString,
+    .printFunction = StringPrint,
     .toStringFunction = StringToString,
-    .duplicateFunction = DuplicateString,
+    .duplicateFunction = StringDuplicate,
     .equivalenceFunction = StringEquivalence,
     .hashFunction = StringHash};

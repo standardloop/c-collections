@@ -11,7 +11,17 @@
 
 const char SL_COLLECTIONS_TYPE_INT = 0;
 
-extern void *DuplicateInt(void *original)
+extern int *IntInit(int value)
+{
+    int *new_int = malloc(sizeof(int));
+    if (new_int != NULL)
+    {
+        *new_int = value;
+    }
+    return new_int;
+}
+
+extern void *IntDuplicate(void *original)
 {
     if (original == NULL)
     {
@@ -26,7 +36,7 @@ extern void *DuplicateInt(void *original)
     return copy;
 }
 
-extern void PrintInt(void *value)
+extern void IntPrint(void *value)
 {
     if (value != NULL)
     {
@@ -65,9 +75,9 @@ extern bool IntEquivalence(void *int1, void *int2)
 }
 
 ItemValueOperations ItemValueIntOperations = {.freeFunction = free,
-                                              .printFunction = PrintInt,
+                                              .printFunction = IntPrint,
                                               .toStringFunction = IntToString,
-                                              .duplicateFunction = DuplicateInt,
+                                              .duplicateFunction = IntDuplicate,
                                               .equivalenceFunction =
                                                   IntEquivalence,
                                               .hashFunction = IntHash};

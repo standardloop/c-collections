@@ -23,27 +23,18 @@ typedef void(ItemValueFreeFunction)(void *);
  * the Item will be printed, mainly for debugging.
  */
 typedef void(ItemValuePrintFunction)(void *);
-extern void PrintString(void *value);
-extern void PrintInt(void *value);
+
 /**
  * @brief A function that will be a part of the Item struct, it determines how
  * the Item can be converted to a string.
  */
 typedef char *(ItemValueToStringFunction)(void *);
-extern char *StringToString(void *s);
-extern char *IntToString(void *num);
 
 typedef void *(ItemValueReplicateFunction)(void *);
-extern void *DuplicateInt(void *original);
-extern void *DuplicateString(void *original);
 
 typedef bool(ItemValueEquivalenceFunction)(void *, void *);
-extern bool StringEquivalence(void *s1, void *s2);
-extern bool IntEquivalence(void *int1, void *int2);
 
 typedef u_int32_t(ItemValueHashFunction)(void *);
-extern u_int32_t StringHash(void *str);
-extern u_int32_t IntHash(void *integer);
 
 typedef struct
 {
@@ -61,12 +52,6 @@ typedef struct
     ItemValueEquivalenceFunction *equivalenceFunction;
 } ItemValueOperations;
 
-extern ItemValueOperations ItemValueStringOperations;
-
-extern const char SL_COLLECTIONS_TYPE_STRING;
-
-extern const char SL_COLLECTIONS_TYPE_DOUBLE;
-extern const char SL_COLLECTIONS_TYPE_BOOL;
 extern const char SL_COLLECTIONS_TYPE_NULL;
 
 /**
@@ -127,16 +112,69 @@ extern void TestItem();
 // ————————— ITEM END —————————
 
 // ————————— INT START —————————
-
 extern ItemValueOperations ItemValueIntOperations;
 extern const char SL_COLLECTIONS_TYPE_INT;
+
+extern void IntPrint(void *value);
+extern char *IntToString(void *num);
+extern void *IntDuplicate(void *original);
+extern u_int32_t IntHash(void *integer);
+extern bool IntEquivalence(void *int1, void *int2);
+extern int *IntInit(int value);
 // typedef int SLInt32;
 
 /// @cond INTERNAL
 extern void TestInt();
 /// @endcond
-
 // ————————— INT END —————————
+
+// ————————— STRING START —————————
+extern ItemValueOperations ItemValueStringOperations;
+extern const char SL_COLLECTIONS_TYPE_STRING;
+
+extern void StringPrint(void *value);
+extern char *StringToString(void *str);
+extern void *StringDuplicate(void *original);
+extern u_int32_t StringHash(void *str);
+extern bool StringEquivalence(void *s1, void *s2);
+extern char *StringInit(char *value);
+
+/// @cond INTERNAL
+extern void TestString();
+/// @endcond
+// ————————— STRING END —————————
+
+// ————————— DOUBLE START —————————
+extern ItemValueOperations ItemValueDoubleOperations;
+extern const char SL_COLLECTIONS_TYPE_DOUBLE;
+
+extern void DoublePrint(void *value);
+extern char *DoubleToString(void *d);
+extern void *DoubleDuplicate(void *original);
+extern u_int32_t DoubleHash(void *d);
+extern bool DoubleEquivalence(void *d1, void *d2);
+extern double *DoubleInit(double value);
+
+/// @cond INTERNAL
+extern void TestDouble();
+/// @endcond
+// ————————— DOUBLE END —————————
+
+// ————————— BOOL START —————————
+extern ItemValueOperations ItemValueBoolOperations;
+extern const char SL_COLLECTIONS_TYPE_BOOL;
+
+extern void BoolPrint(void *value);
+extern char *BoolToString(void *b);
+extern void *BoolDuplicate(void *original);
+extern u_int32_t BoolHash(void *b);
+extern bool BoolEquivalence(void *b1, void *b2);
+extern bool *BoolInit(bool value);
+
+/// @cond INTERNAL
+extern void TestBool();
+/// @endcond
+// ————————— BOOL END —————————
 
 // ————————— LIST START —————————
 /**

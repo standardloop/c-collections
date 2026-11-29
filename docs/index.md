@@ -102,86 +102,6 @@ A Function that takes key and a capacity and hashes the key to return an index.
 
 ---
 
-### PrintString
-
-```cpp
-void PrintString(void * value)
-```
-
----
-
-### PrintInt
-
-```cpp
-void PrintInt(void * value)
-```
-
----
-
-### StringToString
-
-```cpp
-char * StringToString(void * s)
-```
-
----
-
-### IntToString
-
-```cpp
-char * IntToString(void * num)
-```
-
----
-
-### DuplicateInt
-
-```cpp
-void * DuplicateInt(void * original)
-```
-
----
-
-### DuplicateString
-
-```cpp
-void * DuplicateString(void * original)
-```
-
----
-
-### StringEquivalence
-
-```cpp
-bool StringEquivalence(void * s1, void * s2)
-```
-
----
-
-### IntEquivalence
-
-```cpp
-bool IntEquivalence(void * int1, void * int2)
-```
-
----
-
-### StringHash
-
-```cpp
-u_int32_t StringHash(void * str)
-```
-
----
-
-### IntHash
-
-```cpp
-u_int32_t IntHash(void * integer)
-```
-
----
-
 ### ItemInit
 
 ```cpp
@@ -275,6 +195,198 @@ u_int32_t ItemHash(Item * item)
 
 ```cpp
 bool ItemEquivalence(Item * item1, Item * item2)
+```
+
+---
+
+### IntPrint
+
+```cpp
+void IntPrint(void * value)
+```
+
+---
+
+### IntToString
+
+```cpp
+char * IntToString(void * num)
+```
+
+---
+
+### IntDuplicate
+
+```cpp
+void * IntDuplicate(void * original)
+```
+
+---
+
+### IntHash
+
+```cpp
+u_int32_t IntHash(void * integer)
+```
+
+---
+
+### IntEquivalence
+
+```cpp
+bool IntEquivalence(void * int1, void * int2)
+```
+
+---
+
+### IntInit
+
+```cpp
+int * IntInit(int value)
+```
+
+---
+
+### StringPrint
+
+```cpp
+void StringPrint(void * value)
+```
+
+---
+
+### StringToString
+
+```cpp
+char * StringToString(void * str)
+```
+
+---
+
+### StringDuplicate
+
+```cpp
+void * StringDuplicate(void * original)
+```
+
+---
+
+### StringHash
+
+```cpp
+u_int32_t StringHash(void * str)
+```
+
+---
+
+### StringEquivalence
+
+```cpp
+bool StringEquivalence(void * s1, void * s2)
+```
+
+---
+
+### StringInit
+
+```cpp
+char * StringInit(char * value)
+```
+
+---
+
+### DoublePrint
+
+```cpp
+void DoublePrint(void * value)
+```
+
+---
+
+### DoubleToString
+
+```cpp
+char * DoubleToString(void * d)
+```
+
+---
+
+### DoubleDuplicate
+
+```cpp
+void * DoubleDuplicate(void * original)
+```
+
+---
+
+### DoubleHash
+
+```cpp
+u_int32_t DoubleHash(void * d)
+```
+
+---
+
+### DoubleEquivalence
+
+```cpp
+bool DoubleEquivalence(void * d1, void * d2)
+```
+
+---
+
+### DoubleInit
+
+```cpp
+double * DoubleInit(double value)
+```
+
+---
+
+### BoolPrint
+
+```cpp
+void BoolPrint(void * value)
+```
+
+---
+
+### BoolToString
+
+```cpp
+char * BoolToString(void * b)
+```
+
+---
+
+### BoolDuplicate
+
+```cpp
+void * BoolDuplicate(void * original)
+```
+
+---
+
+### BoolHash
+
+```cpp
+u_int32_t BoolHash(void * b)
+```
+
+---
+
+### BoolEquivalence
+
+```cpp
+bool BoolEquivalence(void * b1, void * b2)
+```
+
+---
+
+### BoolInit
+
+```cpp
+bool * BoolInit(bool value)
 ```
 
 ---
@@ -1203,38 +1315,6 @@ void * QueueDuplicate(void * q)
 
 ---
 
-### ItemValueStringOperations
-
-```cpp
-ItemValueOperations ItemValueStringOperations
-```
-
----
-
-### SL_COLLECTIONS_TYPE_STRING
-
-```cpp
-const char SL_COLLECTIONS_TYPE_STRING
-```
-
----
-
-### SL_COLLECTIONS_TYPE_DOUBLE
-
-```cpp
-const char SL_COLLECTIONS_TYPE_DOUBLE
-```
-
----
-
-### SL_COLLECTIONS_TYPE_BOOL
-
-```cpp
-const char SL_COLLECTIONS_TYPE_BOOL
-```
-
----
-
 ### SL_COLLECTIONS_TYPE_NULL
 
 ```cpp
@@ -1255,6 +1335,54 @@ ItemValueOperations ItemValueIntOperations
 
 ```cpp
 const char SL_COLLECTIONS_TYPE_INT
+```
+
+---
+
+### ItemValueStringOperations
+
+```cpp
+ItemValueOperations ItemValueStringOperations
+```
+
+---
+
+### SL_COLLECTIONS_TYPE_STRING
+
+```cpp
+const char SL_COLLECTIONS_TYPE_STRING
+```
+
+---
+
+### ItemValueDoubleOperations
+
+```cpp
+ItemValueOperations ItemValueDoubleOperations
+```
+
+---
+
+### SL_COLLECTIONS_TYPE_DOUBLE
+
+```cpp
+const char SL_COLLECTIONS_TYPE_DOUBLE
+```
+
+---
+
+### ItemValueBoolOperations
+
+```cpp
+ItemValueOperations ItemValueBoolOperations
+```
+
+---
+
+### SL_COLLECTIONS_TYPE_BOOL
+
+```cpp
+const char SL_COLLECTIONS_TYPE_BOOL
 ```
 
 ---
