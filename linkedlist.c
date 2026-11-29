@@ -46,7 +46,6 @@ extern void LinkedListPrint(void *list)
 
 extern void LinkedListAddToFront(LinkedList *list, Item *item)
 {
-
     if (list == NULL)
     {
         return;

@@ -8,7 +8,6 @@
 
 static void testListInList()
 {
-
     List *list_inner = ListInitDefault();
     TestCaseVerify(true, "", list_inner != NULL);
     List *list_outer = ListInitDefault();
