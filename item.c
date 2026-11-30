@@ -14,10 +14,6 @@ extern Item *ItemInit(void *value, const void *type_id,
                       ItemValueOperations *value_ops)
 
 {
-    if (value == NULL)
-    {
-        return NULL;
-    }
     Item *this = malloc(sizeof(Item));
     this->value = value;
     // if (value_ops->freeFunction == NULL)
