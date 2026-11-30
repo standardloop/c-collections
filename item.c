@@ -20,10 +20,10 @@ extern Item *ItemInit(void *value, const void *type_id,
     }
     Item *this = malloc(sizeof(Item));
     this->value = value;
-    if (value_ops->freeFunction == NULL)
-    {
-        value_ops->freeFunction = free;
-    }
+    // if (value_ops->freeFunction == NULL)
+    // {
+    //     value_ops->freeFunction = free;
+    // }
 
     // I guess these are not mandatory?
     // if (value_ops->printFunction == NULL)
@@ -50,7 +50,11 @@ extern void ItemFree(Item *item)
     {
         if (item->value != NULL)
         {
-            item->value_ops->freeFunction(item->value);
+            if (item->value_ops != NULL &&
+                item->value_ops->freeFunction != NULL)
+            {
+                item->value_ops->freeFunction(item->value);
+            }
         }
         free(item);
     }
@@ -58,17 +62,17 @@ extern void ItemFree(Item *item)
 
 extern char *ItemToString(Item *item)
 {
-    assert(item->value_ops->toStringFunction != NULL);
-    if (item == NULL)
+    if (item != NULL && item->value_ops != NULL &&
+        item->value_ops->toStringFunction != NULL)
     {
-        return NULL;
+        return item->value_ops->toStringFunction(item->value);
     }
-    return item->value_ops->toStringFunction(item->value);
+    return NULL;
 }
 
 extern void ItemPrint(Item *item)
 {
-    if (item != NULL && item->value != NULL &&
+    if (item != NULL && item->value != NULL && item->value_ops != NULL &&
         item->value_ops->printFunction != NULL)
     {
         item->value_ops->printFunction(item->value);
@@ -77,18 +81,19 @@ extern void ItemPrint(Item *item)
 
 extern Item *ItemDuplicate(Item *item)
 {
-    if (item == NULL)
+    if (item != NULL && item->value_ops != NULL &&
+        item->value_ops->duplicateFunction != NULL)
     {
-        return NULL;
+        return ItemInit(item->value_ops->duplicateFunction(item->value),
+                        item->type_id, item->value_ops);
     }
-    return ItemInit(item->value_ops->duplicateFunction(item->value),
-                    item->type_id, item->value_ops);
+    return NULL;
 }
 
 // TODO, returning -1 for error is not good
 extern u_int32_t ItemHash(Item *item)
 {
-    if (item != NULL && item->value != NULL &&
+    if (item != NULL && item->value != NULL && item->value_ops != NULL &&
         item->value_ops->hashFunction != NULL)
     {
         return item->value_ops->hashFunction(item->value);
@@ -113,5 +118,11 @@ extern bool ItemEquivalence(Item *item1, Item *item2)
     }
     // do we want to check if all the value_ops are the same?
 
-    return item1->value_ops->equivalenceFunction(item1->value, item2->value);
+    if (item1->value_ops != NULL &&
+        item1->value_ops->equivalenceFunction != NULL)
+    {
+        return item1->value_ops->equivalenceFunction(item1->value,
+                                                     item2->value);
+    }
+    return false;
 }
