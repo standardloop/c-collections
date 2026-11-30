@@ -51,6 +51,17 @@ static void testToStringSimple()
     free(item_value_as_string);
 }
 
+static void testItemWithNullType()
+{
+    Item *item_with_null_type = ItemInit(NullInit(), &SL_COLLECTIONS_TYPE_NULL,
+                                         &ItemValueNullOperations);
+    TestCaseVerify(true,
+                   "ensure an Item with a NULL value can still be initiated",
+                   item_with_null_type != NULL);
+    ItemPrint(item_with_null_type);
+    ItemFree(item_with_null_type);
+}
+
 extern void TestItem()
 {
     char *test_string_1 = strdup("teststring1");
@@ -75,4 +86,5 @@ extern void TestItem()
 
     testToStringSimple();
     testDuplicate();
+    testItemWithNullType();
 }

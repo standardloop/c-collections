@@ -16,25 +16,6 @@ extern Item *ItemInit(void *value, const void *type_id,
 {
     Item *this = malloc(sizeof(Item));
     this->value = value;
-    // if (value_ops->freeFunction == NULL)
-    // {
-    //     value_ops->freeFunction = free;
-    // }
-
-    // I guess these are not mandatory?
-    // if (value_ops->printFunction == NULL)
-    // {
-    //     // value_ops->printFunction = DefaultPrint;
-    // }
-    // if (value_ops->toStringFunction == NULL)
-    // {
-    //     // value_ops->toStringFunction = DefaultToString;
-    // }
-    // if (value_ops->duplicateFunction == NULL)
-    // {
-    //     // value_ops->duplicateFunction = DefaultDuplicate;
-    // }
-
     this->value_ops = value_ops;
     this->type_id = type_id;
     return this;
@@ -68,7 +49,7 @@ extern char *ItemToString(Item *item)
 
 extern void ItemPrint(Item *item)
 {
-    if (item != NULL && item->value != NULL && item->value_ops != NULL &&
+    if (item != NULL && item->value_ops != NULL &&
         item->value_ops->printFunction != NULL)
     {
         item->value_ops->printFunction(item->value);
