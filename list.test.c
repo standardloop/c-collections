@@ -22,7 +22,7 @@ static void testListPop()
     List *list = ListInitDefault();
     TestCaseVerify(true, "", list != NULL);
 
-    char *test_string_1 = QuickAllocatedString("teststring1");
+    char *test_string_1 = StringInit("teststring1");
     TestCaseVerify(true, "", test_string_1 != NULL);
     Item *list_item_1 = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,
                                  &ItemValueStringOperations);
@@ -71,13 +71,13 @@ static void testListToStringListWithinList()
 {
     List *list_1 = ListInitDefault();
     TestCaseVerify(true, "", list_1 != NULL);
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring1"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring1"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring2"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring2"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring3"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring3"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
     List *list_holder = ListInitDefault();
@@ -96,13 +96,13 @@ static void testListToString()
     List *list_1 = ListInitDefault();
     TestCaseVerify(true, "", list_1 != NULL);
 
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring1"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring1"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring2"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring2"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring3"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring3"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 
@@ -119,13 +119,13 @@ static void testListDuplicate()
     List *list_1 = ListInitDefault();
     TestCaseVerify(true, "", list_1 != NULL);
 
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring1"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring1"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring2"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring2"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
-    ListAddFirst(list_1, ItemInit(QuickAllocatedString("teststring3"),
+    ListAddFirst(list_1, ItemInit(StringInit("teststring3"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 

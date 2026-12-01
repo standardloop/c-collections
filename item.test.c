@@ -58,7 +58,7 @@ static void testItemWithNullType()
     TestCaseVerify(true,
                    "ensure an Item with a NULL value can still be initiated",
                    item_with_null_type != NULL);
-    ItemPrint(item_with_null_type);
+    // ItemPrint(item_with_null_type);
     ItemFree(item_with_null_type);
 }
 

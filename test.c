@@ -11,8 +11,8 @@
 [[maybe_unused]] static void testToString()
 {
     HashMap *map = HashMapInitDefault();
-    HashMapInsert(map, HashMapItemInit(QuickAllocatedString("key"),
-                                       ItemInit(QuickAllocatedString("value"),
+    HashMapInsert(map, HashMapItemInit(StringInit("key"),
+                                       ItemInit(StringInit("value"),
                                                 &SL_COLLECTIONS_TYPE_STRING,
                                                 &ItemValueStringOperations)));
 

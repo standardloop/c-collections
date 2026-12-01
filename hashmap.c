@@ -13,7 +13,6 @@
 #include "./collections.h"
 
 static bool hashMapItemEquivalence(HashMapItem *hmi1, HashMapItem *hmi2);
-static void hashMapFreeEntrySingle(HashMapItem *, bool);
 static void hashMapFreeEntryList(HashMapItem *, bool);
 static void hashMapFreeEntries(HashMapItem **, u_int32_t, bool, bool);
 static void hashMapPrintEntry(HashMapItem *);
@@ -228,7 +227,7 @@ static bool hashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
             {
                 entry->next = collision->next;
                 collision->next = NULL;
-                hashMapFreeEntrySingle(collision, true);
+                HashMapItemFree(collision, true);
                 entries[index] = entry;
                 return true;
             }
@@ -249,7 +248,7 @@ static bool hashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
                     iterator_prev->next = entry;
                     entry->next = iterator->next;
                     iterator->next = NULL;
-                    hashMapFreeEntrySingle(iterator, true);
+                    HashMapItemFree(iterator, true);
                     return true;
                 }
             }
@@ -339,21 +338,6 @@ static void hashMapFreeEntryList(HashMapItem *entry, bool deep)
     }
 }
 
-static void hashMapFreeEntrySingle(HashMapItem *entry, bool deep)
-{
-    if (entry == NULL)
-    {
-        errno = EINVAL;
-        return;
-    }
-    if (entry->key != NULL)
-    {
-        free(entry->key);
-        entry->key = NULL;
-    }
-    HashMapItemFree(entry, deep);
-}
-
 static void hashMapFreeEntries(HashMapItem **entries, u_int32_t size, bool deep,
                                bool entry_values)
 {
@@ -403,7 +387,7 @@ extern void HashMapRemove(HashMap *map, char *key)
     }
     if (entry->next == NULL)
     {
-        hashMapFreeEntrySingle(entry, true);
+        HashMapItemFree(entry, true);
         map->entries[index] = NULL;
         map->size--;
         return;
@@ -414,7 +398,7 @@ extern void HashMapRemove(HashMap *map, char *key)
         HashMapItem *temp = entry;
         map->entries[index] = entry->next;
         entry->next = NULL;
-        hashMapFreeEntrySingle(temp, true);
+        HashMapItemFree(temp, true);
         map->collision_count--;
         return;
     }
@@ -427,7 +411,7 @@ extern void HashMapRemove(HashMap *map, char *key)
         {
             iterator_prev->next = iterator->next;
             map->entries[index] = iterator_prev;
-            hashMapFreeEntrySingle(iterator, true);
+            HashMapItemFree(iterator, true);
             map->collision_count--;
             break;
         }

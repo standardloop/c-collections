@@ -658,6 +658,55 @@ extern u_int32_t ComplexHashMapHash(void *map)
     return 1;
 }
 
+extern void ComplexHashMapRemove(ComplexHashMap *map, Item *key)
+{
+    if (map == NULL || (key == NULL))
+    {
+        errno = EINVAL;
+        return;
+    }
+    u_int32_t index = ItemHash(key);
+    ComplexHashMapItem *entry = map->entries[index];
+    if (entry == NULL)
+    {
+        return;
+    }
+    if (entry->next == NULL)
+    {
+        complexHashMapItemFree(entry, true);
+        map->entries[index] = NULL;
+        map->size--;
+        return;
+    }
+    if (ItemEquivalence(key, entry->key))
+    {
+        ComplexHashMapItem *temp = entry;
+        map->entries[index] = entry->next;
+        entry->next = NULL;
+        complexHashMapItemFree(temp, true);
+        map->collision_count--;
+        return;
+    }
+
+    ComplexHashMapItem *iterator_prev = entry;
+    ComplexHashMapItem *iterator = entry->next;
+    while (iterator != NULL)
+    {
+        if (ItemEquivalence(key, entry->key))
+        {
+            iterator_prev->next = iterator->next;
+            map->entries[index] = iterator_prev;
+            complexHashMapItemFree(iterator, true);
+            map->collision_count--;
+            break;
+        }
+        iterator_prev = iterator_prev->next;
+        iterator = iterator->next;
+    }
+}
+
+// operations
+
 const char SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP = 0;
 
 ItemValueOperations ItemValueComplexHashMapOperations = {

@@ -22,8 +22,8 @@ static void testCollisions()
                    collision_map != NULL);
 
     HashMapInsert(collision_map,
-                  HashMapItemInit(QuickAllocatedString("key1"),
-                                  ItemInit(QuickAllocatedString("value1"),
+                  HashMapItemInit(StringInit("key1"),
+                                  ItemInit(StringInit("value1"),
                                            &SL_COLLECTIONS_TYPE_STRING,
                                            &ItemValueStringOperations)));
     TestCaseVerify(
@@ -34,8 +34,8 @@ static void testCollisions()
                    HashMapGet(collision_map, "key1")->next == NULL);
 
     HashMapInsert(collision_map,
-                  HashMapItemInit(QuickAllocatedString("key2"),
-                                  ItemInit(QuickAllocatedString("value2"),
+                  HashMapItemInit(StringInit("key2"),
+                                  ItemInit(StringInit("value2"),
                                            &SL_COLLECTIONS_TYPE_STRING,
                                            &ItemValueStringOperations)));
 
@@ -51,7 +51,7 @@ static void testCollisions()
 
 static void testHashMapItemDuplicate()
 {
-    char *test_key_1 = QuickAllocatedString("test_key_1");
+    char *test_key_1 = StringInit("test_key_1");
     TestCaseVerify(true, "", test_key_1 != NULL);
 
     int *test_int_1 = malloc(sizeof(int));
@@ -92,7 +92,7 @@ static void testHashMapItemDuplicate()
 
 static void testHashMapItem()
 {
-    char *test_key_1 = QuickAllocatedString("test_key_1");
+    char *test_key_1 = StringInit("test_key_1");
     TestCaseVerify(true, "", test_key_1 != NULL);
 
     int *test_int_1 = malloc(sizeof(int));
@@ -118,8 +118,8 @@ static void testHashMapItem()
 static void testHashMapToString()
 {
     HashMap *map = HashMapInitDefault();
-    HashMapInsert(map, HashMapItemInit(QuickAllocatedString("key"),
-                                       ItemInit(QuickAllocatedString("value"),
+    HashMapInsert(map, HashMapItemInit(StringInit("key"),
+                                       ItemInit(StringInit("value"),
                                                 &SL_COLLECTIONS_TYPE_STRING,
                                                 &ItemValueStringOperations)));
 
@@ -133,8 +133,8 @@ static void testHashMapDuplicate()
 {
     HashMap *map = HashMapInitDefault();
     TestCaseVerify(true, "", map != NULL);
-    HashMapInsert(map, HashMapItemInit(QuickAllocatedString("key"),
-                                       ItemInit(QuickAllocatedString("value"),
+    HashMapInsert(map, HashMapItemInit(StringInit("key"),
+                                       ItemInit(StringInit("value"),
                                                 &SL_COLLECTIONS_TYPE_STRING,
                                                 &ItemValueStringOperations)));
 
@@ -170,7 +170,6 @@ static void testHashMapDuplicate()
 extern void TestHashMap()
 {
     testCollisions();
-    return;
 
     testHashMapToString();
 
@@ -179,7 +178,7 @@ extern void TestHashMap()
     testHashMapDuplicate();
 
     // setup first key
-    char *test_key_1 = QuickAllocatedString("test_key_1");
+    char *test_key_1 = StringInit("test_key_1");
     TestCaseVerify(true, "", test_key_1 != NULL);
 
     // setup item
@@ -211,7 +210,7 @@ extern void TestHashMap()
 
     // setup 2
     //// key 2
-    char *test_key_2 = QuickAllocatedString("test_key_2");
+    char *test_key_2 = StringInit("test_key_2");
     TestCaseVerify(true, "", test_key_2 != NULL);
 
     //// int 2
