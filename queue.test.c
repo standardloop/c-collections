@@ -31,6 +31,7 @@ static void testQueueSimple()
                    strcmp(i->value, "test") == 0);
 
     // QueuePrint(q);
+    ItemFree(i);
     QueueFree(q);
 }
 
