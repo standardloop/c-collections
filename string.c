@@ -11,12 +11,12 @@
 
 extern char *StringInit(char *value)
 {
-    return (void *)strdup((char *)value);
+    return strdup((char *)value);
 }
 
 extern void *StringDuplicate(void *original)
 {
-    return (void *)strdup((char *)original);
+    return (void *)StringInit((char *)original);
 }
 
 extern void StringPrint(void *value)

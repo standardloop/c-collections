@@ -500,7 +500,7 @@ extern char *ComplexHashMapToString(void *map)
             char *entry_key = ItemToString(map_entry->key);
             size_t duplicated_key_size = strlen(entry_key);
             char *duplicated_key =
-                strdup(entry_key); // or PutQuotesAroundString?
+                StringInit(entry_key); // or PutQuotesAroundString?
 
             // duplicated_key_size += 2;
 

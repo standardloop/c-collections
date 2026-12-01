@@ -6,15 +6,18 @@
 
 #include "./collections.h"
 
+static void testComplexHashMapRemove() {}
+
 extern void TestComplexHashMap()
 {
     ComplexHashMap *map = ComplexHashMapInitDefault();
     TestCaseVerify(true, "", map != NULL);
 
-    Item *key = ItemInit(strdup("key"), &SL_COLLECTIONS_TYPE_STRING,
+    Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
                          &ItemValueStringOperations);
     ComplexHashMapInsert(map, key,
-                         ItemInit(strdup("value"), &SL_COLLECTIONS_TYPE_STRING,
+                         ItemInit(StringInit("value"),
+                                  &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
     TestCaseVerify(true, "check if inserted item is there",
                    strcmp(ComplexHashMapGet(map, key)->value, "value") == 0);
@@ -23,16 +26,16 @@ extern void TestComplexHashMap()
 
     List *list = ListInitDefault();
     ListAddFirst(list,
-                 ItemInit(strdup("listvalue1"), &SL_COLLECTIONS_TYPE_STRING,
+                 ItemInit(StringInit("listvalue1"), &SL_COLLECTIONS_TYPE_STRING,
                           &ItemValueStringOperations));
     ListAddFirst(list,
-                 ItemInit(strdup("listvalue2"), &SL_COLLECTIONS_TYPE_STRING,
+                 ItemInit(StringInit("listvalue2"), &SL_COLLECTIONS_TYPE_STRING,
                           &ItemValueStringOperations));
 
     Item *list_key =
         ItemInit(list, &SL_COLLECTIONS_TYPE_LIST, &ItemValueListOperations);
     ComplexHashMapInsert(map, list_key,
-                         ItemInit(strdup("value_where_list_is_key"),
+                         ItemInit(StringInit("value_where_list_is_key"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 
@@ -44,9 +47,9 @@ extern void TestComplexHashMap()
     ComplexHashMap *map_will_be_key = ComplexHashMapInitDefault();
     ComplexHashMapInsert(
         map_will_be_key,
-        ItemInit(strdup("key_here"), &SL_COLLECTIONS_TYPE_STRING,
+        ItemInit(StringInit("key_here"), &SL_COLLECTIONS_TYPE_STRING,
                  &ItemValueStringOperations),
-        ItemInit(strdup("value_key"), &SL_COLLECTIONS_TYPE_STRING,
+        ItemInit(StringInit("value_key"), &SL_COLLECTIONS_TYPE_STRING,
                  &ItemValueStringOperations));
 
     Item *map_key =
@@ -54,12 +57,15 @@ extern void TestComplexHashMap()
                  &ItemValueComplexHashMapOperations);
 
     ComplexHashMapInsert(map, map_key,
-                         ItemInit(strdup("value_where_key_is_cmap"),
+                         ItemInit(StringInit("value_where_key_is_cmap"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 
-    ComplexHashMapPrint(map);
-    printf("\n");
-    fflush(stdout);
+    //     ComplexHashMapPrint(map);
+    //     printf("\n");
+    //     fflush(stdout);
     ComplexHashMapFree(map);
+
+    // ---
+    testComplexHashMapRemove();
 }

@@ -605,7 +605,7 @@ extern HashMapItem *HashMapItemDuplicate(HashMapItem *hashmap_item)
     }
 
     // create the head first
-    HashMapItem *dupe = HashMapItemInit(strdup(hashmap_item->key),
+    HashMapItem *dupe = HashMapItemInit(StringInit(hashmap_item->key),
                                         ItemDuplicate(hashmap_item->item));
 
     HashMapItem *dupe_itr = dupe;
@@ -614,7 +614,7 @@ extern HashMapItem *HashMapItemDuplicate(HashMapItem *hashmap_item)
     while (item_itr != NULL)
     {
         HashMapItem *collision_dupe = HashMapItemInit(
-            strdup(item_itr->key), ItemDuplicate(item_itr->item));
+            StringInit(item_itr->key), ItemDuplicate(item_itr->item));
         dupe_itr->next = collision_dupe;
 
         dupe_itr = dupe_itr->next;

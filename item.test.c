@@ -12,7 +12,7 @@
 
 static void testDuplicate()
 {
-    char *test_string_1 = strdup("teststring1");
+    char *test_string_1 = StringInit("teststring1");
     TestCaseVerify(true, "ensure test string is not NULL",
                    test_string_1 != NULL);
     Item *item = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,
@@ -33,7 +33,7 @@ static void testDuplicate()
 
 static void testToStringSimple()
 {
-    char *test_string_1 = strdup("teststring1");
+    char *test_string_1 = StringInit("teststring1");
     TestCaseVerify(true, "Ensure test string is not NULL",
                    test_string_1 != NULL);
 
@@ -64,7 +64,7 @@ static void testItemWithNullType()
 
 extern void TestItem()
 {
-    char *test_string_1 = strdup("teststring1");
+    char *test_string_1 = StringInit("teststring1");
     TestCaseVerify(true, "Ensure test string is not NULL",
                    test_string_1 != NULL);
     Item *item_1 = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,

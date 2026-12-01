@@ -11,13 +11,14 @@ static void testQueueSimple()
 {
     Queue *q = QueueInit();
     TestCaseVerify(true, "Ensure queue is not NULL", q != NULL);
-    QueueEnqueue(q, ItemInit(strdup("test"), &SL_COLLECTIONS_TYPE_STRING,
+    QueueEnqueue(q, ItemInit(StringInit("test"), &SL_COLLECTIONS_TYPE_STRING,
                              &ItemValueStringOperations));
     TestCaseVerify(true, "Ensure QueueEnqueue incremented the queue size",
                    QueueSize(q) == 1);
 
-    QueueEnqueue(q, ItemInit(strdup("test-again"), &SL_COLLECTIONS_TYPE_STRING,
-                             &ItemValueStringOperations));
+    QueueEnqueue(q,
+                 ItemInit(StringInit("test-again"), &SL_COLLECTIONS_TYPE_STRING,
+                          &ItemValueStringOperations));
     TestCaseVerify(true, "Ensure QueueEnqueue incremented the queue size",
                    QueueSize(q) == 2);
     // QueuePrint(q);
