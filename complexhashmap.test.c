@@ -86,14 +86,15 @@ static void testComplexHashMapRemove()
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 
-    //     ComplexHashMapPrint(map);
-    //     printf("\n");
-    //     fflush(stdout);
+    ComplexHashMapPrint(map);
+    printf("\n");
+    fflush(stdout);
     ComplexHashMapFree(map);
 }
 
 extern void TestComplexHashMap()
 {
-    // ---
     testComplexHashMapRemove();
+    // ---
+    testTODO();
 }
