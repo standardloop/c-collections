@@ -581,6 +581,14 @@ typedef struct
     /** The List entries in the HashMap.
      */
     ComplexHashMapItem **entries;
+    /** WIP only string keys
+     */
+    bool is_complex;
+    /** The function this HashMap uses to Hash strings, only used if is_complex
+     * is false
+     */
+    ItemValueOperations *key_operations;
+
 } ComplexHashMap;
 
 extern ComplexHashMap *ComplexHashMapInit(u_int32_t initial_capacity,

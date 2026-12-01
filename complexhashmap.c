@@ -1,3 +1,4 @@
+#include <_string.h>
 #include <assert.h>
 #include <errno.h>
 #include <stdbool.h>
@@ -35,6 +36,31 @@ extern ComplexHashMapItem *
 complexHashMapGetComplexHashMapItem(ComplexHashMap *map, Item *key);
 
 static void complexHashMapItemPrint(ComplexHashMapItem *hashmap_item);
+
+static u_int32_t defaultHashFunction(void *key);
+
+// Jenkins's one_at_a_time
+static u_int32_t defaultHashFunction(void *key)
+{
+    if (key == NULL)
+    {
+        return 0;
+    }
+    char *key_casted = (char *)key;
+    u_int32_t len = strlen(key_casted);
+    u_int32_t hash = 0;
+
+    for (u_int32_t i = 0; i < len; ++i)
+    {
+        hash += key_casted[i];
+        hash += (hash << 10);
+        hash ^= (hash >> 6);
+    }
+    hash += (hash << 3);
+    hash ^= (hash >> 11);
+    hash += (hash << 15);
+    return hash;
+}
 
 static void complexHashMapItemPrint(ComplexHashMapItem *hashmap_item)
 {
@@ -144,6 +170,76 @@ static ComplexHashMapItem **complexHashMapEntriesInit(u_int32_t capacity)
     return entries;
 }
 
+// jump
+extern ComplexHashMap *HashMapInitWIP(u_int32_t initial_capacity,
+                                      u_int8_t resize_multiple,
+                                      ItemValueHashFunction *hashFunction)
+{
+    ComplexHashMap *map = ComplexHashMapInit(initial_capacity, resize_multiple);
+    ItemValueOperations ItemValueKeyStringOperations = {
+        .freeFunction = free,
+        .printFunction = StringPrint,
+        .toStringFunction = StringToString,
+        .duplicateFunction = StringDuplicate,
+        .equivalenceFunction = StringEquivalence,
+        .hashFunction = hashFunction};
+
+    map->key_operations = &ItemValueKeyStringOperations;
+    map->is_complex = false;
+    return map;
+}
+
+extern ComplexHashMap *HashMapInitDefaultWIP()
+{
+    ComplexHashMap *map = ComplexHashMapInitDefault();
+    ItemValueOperations ItemValueKeyStringOperations = {
+        .freeFunction = free,
+        .printFunction = StringPrint,
+        .toStringFunction = StringToString,
+        .duplicateFunction = StringDuplicate,
+        .equivalenceFunction = StringEquivalence,
+        .hashFunction = defaultHashFunction};
+    map->key_operations = &ItemValueKeyStringOperations;
+    map->is_complex = false;
+    return map;
+}
+
+extern void ComplexHashMapInsertWIP(ComplexHashMap *map, char *key, Item *value)
+{
+    return ComplexHashMapInsert(map,
+                                ItemInit(StringInit(key),
+                                         &SL_COLLECTIONS_TYPE_STRING,
+                                         map->key_operations),
+                                value);
+}
+
+// this function is a bit silly right now
+// a lot of allocations just for a lookup
+// in the future, we can just hash the key and check the map to see
+// if there are collisions, we will have to get fancy, but if none it is simple
+extern Item *ComplexHashMapGetWIP(ComplexHashMap *map, char *key)
+{
+    Item *temp_key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
+                                   map->key_operations);
+
+    Item *return_val = ComplexHashMapGet(map, temp_key_item);
+    ItemFree(temp_key_item);
+    return return_val;
+}
+
+// this function is a bit silly right now
+// a lot of allocations just for a remove
+// in the future, we can just hash the key and check the map to see
+// if there are collisions, we will have to get fancy, but if none it is simple
+extern void ComplexHashMapRemoveWIP(ComplexHashMap *map, char *key)
+{
+    Item *temp_key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
+                                   map->key_operations);
+
+    ComplexHashMapRemove(map, temp_key_item);
+    ItemFree(temp_key_item);
+}
+
 extern ComplexHashMap *ComplexHashMapInit(u_int32_t initial_capacity,
                                           u_int8_t resize_multiple)
 {
@@ -167,6 +263,7 @@ extern ComplexHashMap *ComplexHashMapInit(u_int32_t initial_capacity,
     map->size = 0;
     map->collision_count = 0;
     map->capacity = initial_capacity;
+    map->is_complex = true;
     map->entries = complexHashMapEntriesInit(initial_capacity);
 
     if (map->entries == NULL)
@@ -210,8 +307,8 @@ static bool complexHashMapEntriesInsert(ComplexHashMapItem **entries,
     }
     // printf("%s -> %s\n", collision->key, entry->key);
 
-    // If duplicate key, update (in future could maybe make this a feature flag
-    // for the init function)
+    // If duplicate key, update (in future could maybe make this a feature
+    // flag for the init function)
 
     // why do we have this outside the loop and inside the loop?
     if (collision->key != NULL)
@@ -409,8 +506,8 @@ complexHashMapGetComplexHashMapItem(ComplexHashMap *map, Item *key)
     while (iterator != NULL)
     {
         if (ItemEquivalence(iterator->key,
-                            key)) // since we have collisions, we need to check
-                                  // if it is exactly the same key
+                            key)) // since we have collisions, we need to
+                                  // check if it is exactly the same key
         {
             return iterator;
         }

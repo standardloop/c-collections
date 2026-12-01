@@ -1948,13 +1948,15 @@ struct ComplexHashMap
 
 ### Public Attributes
 
-| Return                  | Name                                    | Description                                                                          |
-| ----------------------- | --------------------------------------- | ------------------------------------------------------------------------------------ |
-| `u_int32_t`             | [`size`](#size-4)                       | The current size (number of entries) of the [HashMap](#hashmap).                     |
-| `u_int32_t`             | [`capacity`](#capacity-2)               | How large the [HashMap](#hashmap) can get before it needs to be resized.             |
-| `u_int8_t`              | [`resize_multiple`](#resize_multiple-2) | If the [HashMap](#hashmap) needs to be resized, what should the resizing multiple be |
-| `u_int32_t`             | [`collision_count`](#collision_count-1) | How many collisions have occured.                                                    |
-| `ComplexHashMapItem **` | [`entries`](#entries-1)                 | The [List](#list) entries in the [HashMap](#hashmap).                                |
+| Return                  | Name                                    | Description                                                                                  |
+| ----------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `u_int32_t`             | [`size`](#size-4)                       | The current size (number of entries) of the [HashMap](#hashmap).                             |
+| `u_int32_t`             | [`capacity`](#capacity-2)               | How large the [HashMap](#hashmap) can get before it needs to be resized.                     |
+| `u_int8_t`              | [`resize_multiple`](#resize_multiple-2) | If the [HashMap](#hashmap) needs to be resized, what should the resizing multiple be         |
+| `u_int32_t`             | [`collision_count`](#collision_count-1) | How many collisions have occured.                                                            |
+| `ComplexHashMapItem **` | [`entries`](#entries-1)                 | The [List](#list) entries in the [HashMap](#hashmap).                                        |
+| `bool`                  | [`is_complex`](#is_complex)             | WIP only string keys                                                                         |
+| `ItemValueOperations *` | [`key_operations`](#key_operations)     | The function this [HashMap](#hashmap) uses to Hash strings, only used if is_complex is false |
 
 ---
 
@@ -2005,6 +2007,26 @@ ComplexHashMapItem ** entries
 ```
 
 The [List](#list) entries in the [HashMap](#hashmap).
+
+---
+
+#### is_complex
+
+```cpp
+bool is_complex
+```
+
+WIP only string keys
+
+---
+
+#### key_operations
+
+```cpp
+ItemValueOperations * key_operations
+```
+
+The function this [HashMap](#hashmap) uses to Hash strings, only used if is_complex is false
 
 ## LinkedListNode
 

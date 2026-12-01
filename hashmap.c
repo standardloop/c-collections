@@ -64,24 +64,6 @@ extern void HashMapItemPrint(HashMapItem *hashmap_item)
     }
 }
 
-// Jenkins's one_at_a_time
-static u_int32_t defaultHashFunction(char *key, u_int32_t capacity)
-{
-    u_int32_t len = strlen(key);
-    u_int32_t hash = 0;
-
-    for (u_int32_t i = 0; i < len; ++i)
-    {
-        hash += key[i];
-        hash += (hash << 10);
-        hash ^= (hash >> 6);
-    }
-    hash += (hash << 3);
-    hash ^= (hash >> 11);
-    hash += (hash << 15);
-    return hash % capacity;
-}
-
 extern void DEBUGTestDefaultHashFunction()
 {
     printf("%lu\n", (unsigned long)defaultHashFunction("one", 2));
