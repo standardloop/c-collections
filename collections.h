@@ -588,6 +588,8 @@ extern ComplexHashMap *ComplexHashMapInit(u_int32_t initial_capacity,
 
 extern ComplexHashMap *ComplexHashMapInitDefault(void);
 
+extern u_int32_t ComplexHashMapSize(ComplexHashMap *map);
+
 extern void ComplexHashMapFree(void *map);
 
 extern u_int32_t ComplexHashMapHash(void *map);

@@ -1209,6 +1209,14 @@ ComplexHashMap * ComplexHashMapInitDefault(void)
 
 ---
 
+### ComplexHashMapSize
+
+```cpp
+u_int32_t ComplexHashMapSize(ComplexHashMap * map)
+```
+
+---
+
 ### ComplexHashMapFree
 
 ```cpp

@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <standardloop/logger.h>
 #include <standardloop/util.h>
-#include <sys/_types/_u_int32_t.h>
 
 #include "./collections.h"
 
@@ -70,6 +70,7 @@ extern Item *ItemDuplicate(Item *item)
 // TODO, returning -1 for error is not good
 extern u_int32_t ItemHash(Item *item)
 {
+    // Log(TRACE, "function: %s line: %d", __FUNCTION__, __LINE__);
     if (item != NULL && item->value != NULL && item->value_ops != NULL &&
         item->value_ops->hashFunction != NULL)
     {

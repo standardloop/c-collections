@@ -36,7 +36,7 @@ vars:
     - null.test.c
   DYLIB_NAME: libstandardloop-collections.dylib
   DYLIB_HEADER: collections.h
-  DYN_LIBS_USED: "-lstandardloop-util"
+  DYN_LIBS_USED: "-lstandardloop-util -lstandardloop-logger"
 
 tasks:
   default:
@@ -53,6 +53,7 @@ tasks:
   dependencies:
     deps:
       - c:dependencies:util
+      - c:dependencies:logger
 
   test:
     deps:

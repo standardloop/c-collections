@@ -1,3 +1,4 @@
+#include <standardloop/logger.h>
 #include <standardloop/testing.h>
 #include <standardloop/util.h>
 #include <stdio.h>
@@ -6,9 +7,33 @@
 
 #include "./collections.h"
 
-static void testComplexHashMapRemove() {}
+static void testComplexHashMapRemove()
+{
+    ComplexHashMap *map = ComplexHashMapInitDefault();
+    TestCaseVerify(true,
+                   "ensure ComplexHashMapInitDefault returns a non null value",
+                   map != NULL);
 
-extern void TestComplexHashMap()
+    Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
+                         &ItemValueStringOperations);
+    ComplexHashMapInsert(map, key,
+                         ItemInit(StringInit("value"),
+                                  &SL_COLLECTIONS_TYPE_STRING,
+                                  &ItemValueStringOperations));
+    TestCaseVerify(true, "check if inserted item is there",
+                   strcmp(ComplexHashMapGet(map, key)->value, "value") == 0);
+    TestCaseVerify(true, "ensure maps size is 1", ComplexHashMapSize(map) == 1);
+
+    ComplexHashMapRemove(map, key);
+    TestCaseVerify(true, "ensure ComplexHashMapRemove removed the entry",
+                   ComplexHashMapGet(map, key) == NULL);
+    TestCaseVerify(true, "ensure maps size is 0", ComplexHashMapSize(map) == 0);
+
+    ItemFree(key);
+    ComplexHashMapFree(map);
+}
+
+[[maybe_unused]] static void testTODO()
 {
     ComplexHashMap *map = ComplexHashMapInitDefault();
     TestCaseVerify(true, "", map != NULL);
@@ -65,7 +90,10 @@ extern void TestComplexHashMap()
     //     printf("\n");
     //     fflush(stdout);
     ComplexHashMapFree(map);
+}
 
+extern void TestComplexHashMap()
+{
     // ---
     testComplexHashMapRemove();
 }

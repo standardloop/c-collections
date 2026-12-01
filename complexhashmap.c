@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <standardloop/logger.h>
 #include <standardloop/util.h>
 
 #define DEFAULT_MAP_SIZE 16
@@ -358,8 +359,20 @@ extern void ComplexHashMapInsert(ComplexHashMap *map, Item *key, Item *value)
     u_int32_t index = ItemHash(key) % map->capacity;
     // printf("[JOSH]: %lu\n", (unsigned long)index);
     assert(index < map->capacity); // TODO
+
+    // we will make a duplicate of the key
+    Item *key_duplicate = ItemDuplicate(key);
+    u_int32_t index_duplicate = ItemHash(key_duplicate) % map->capacity;
+
+    assert(index == index_duplicate);
+
+    if (key_duplicate == NULL)
+    {
+        Log(ERROR, "key_duplicate is NULL");
+        return;
+    }
     bool collision = complexHashMapEntriesInsert(
-        map->entries, index, complexHashMapItemInit(key, value));
+        map->entries, index, complexHashMapItemInit(key_duplicate, value));
     if (collision)
     {
         map->collision_count++;
@@ -547,6 +560,15 @@ extern char *ComplexHashMapToString(void *map)
     return obj_as_string;
 }
 
+extern u_int32_t ComplexHashMapSize(ComplexHashMap *map)
+{
+    if (map != NULL)
+    {
+        return map->size;
+    }
+    return 0;
+}
+
 extern void ComplexHashMapFree(void *map)
 {
     if (map != NULL)
@@ -665,7 +687,8 @@ extern void ComplexHashMapRemove(ComplexHashMap *map, Item *key)
         errno = EINVAL;
         return;
     }
-    u_int32_t index = ItemHash(key);
+    u_int32_t index = ItemHash(key) % map->capacity;
+
     ComplexHashMapItem *entry = map->entries[index];
     if (entry == NULL)
     {
