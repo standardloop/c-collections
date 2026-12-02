@@ -442,8 +442,11 @@ typedef struct
 
 } HashMap;
 
+extern bool IsHashMapComplex(HashMap *map);
+
 extern HashMap *HashMapInit(u_int32_t initial_capacity,
-                            u_int8_t resize_multiple);
+                            u_int8_t resize_multiple,
+                            ItemValueHashFunction *hashFunction);
 
 extern HashMap *HashMapComplexInit(u_int32_t initial_capacity,
                                    u_int8_t resize_multiple);

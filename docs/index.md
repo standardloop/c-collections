@@ -950,10 +950,18 @@ bool LinkedListEquivalence(void * list1, void * list2)
 
 ---
 
+### IsHashMapComplex
+
+```cpp
+bool IsHashMapComplex(HashMap * map)
+```
+
+---
+
 ### HashMapInit
 
 ```cpp
-HashMap * HashMapInit(u_int32_t initial_capacity, u_int8_t resize_multiple)
+HashMap * HashMapInit(u_int32_t initial_capacity, u_int8_t resize_multiple, ItemValueHashFunction * hashFunction)
 ```
 
 ---

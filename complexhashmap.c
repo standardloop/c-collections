@@ -166,11 +166,11 @@ static HashMapItem **complexHashMapEntriesInit(u_int32_t capacity)
 }
 
 // jump
-extern HashMap *HashMapInitWIP(u_int32_t initial_capacity,
-                               u_int8_t resize_multiple,
-                               ItemValueHashFunction *hashFunction)
+extern HashMap *HashMapInit(u_int32_t initial_capacity,
+                            u_int8_t resize_multiple,
+                            ItemValueHashFunction *hashFunction)
 {
-    HashMap *map = HashMapInit(initial_capacity, resize_multiple);
+    HashMap *map = HashMapComplexInit(initial_capacity, resize_multiple);
     ItemValueOperations ItemValueKeyStringOperations = {
         .freeFunction = free,
         .printFunction = StringPrint,
@@ -184,19 +184,10 @@ extern HashMap *HashMapInitWIP(u_int32_t initial_capacity,
     return map;
 }
 
-extern HashMap *HashMapInitDefaultWIP()
+extern HashMap *HashMapInitDefault()
 {
-    HashMap *map = HashMapInitDefault();
-    ItemValueOperations ItemValueKeyStringOperations = {
-        .freeFunction = free,
-        .printFunction = StringPrint,
-        .toStringFunction = StringToString,
-        .duplicateFunction = StringDuplicate,
-        .equivalenceFunction = StringEquivalence,
-        .hashFunction = defaultHashFunction};
-    map->key_operations = &ItemValueKeyStringOperations;
-    map->is_complex = false;
-    return map;
+    return HashMapInit(DEFAULT_MAP_SIZE, DEFAULT_MAP_RESIZE_MULTIPLE,
+                       &defaultHashFunction);
 }
 
 extern void HashMapInsert(HashMap *map, char *key, Item *value)
@@ -235,8 +226,8 @@ extern void HashMapRemove(HashMap *map, char *key)
     ItemFree(temp_key_item);
 }
 
-extern HashMap *HashMapInit(u_int32_t initial_capacity,
-                            u_int8_t resize_multiple)
+extern HashMap *HashMapComplexInit(u_int32_t initial_capacity,
+                                   u_int8_t resize_multiple)
 {
     if (initial_capacity == 0)
     {
@@ -270,9 +261,9 @@ extern HashMap *HashMapInit(u_int32_t initial_capacity,
     return map;
 }
 
-extern HashMap *HashMapInitDefault(void)
+extern HashMap *HashMapComplexInitDefault(void)
 {
-    return HashMapInit(DEFAULT_MAP_SIZE, DEFAULT_MAP_RESIZE_MULTIPLE);
+    return HashMapComplexInit(DEFAULT_MAP_SIZE, DEFAULT_MAP_RESIZE_MULTIPLE);
 }
 
 static inline bool isHashMapFull(HashMap *map)
@@ -523,6 +514,11 @@ extern Item *HashMapComplexGet(HashMap *map, Item *key)
     return hashmap_item->value;
 }
 
+extern bool IsHashMapComplex(HashMap *map)
+{
+    return map->is_complex == true;
+}
+
 extern void *HashMapDuplicate(void *map)
 {
     if (map == NULL)
@@ -532,7 +528,16 @@ extern void *HashMapDuplicate(void *map)
 
     HashMap *map_ptr = ((HashMap *)map);
 
-    HashMap *dupe = HashMapInit(map_ptr->capacity, map_ptr->resize_multiple);
+    HashMap *dupe = NULL;
+    if (IsHashMapComplex(map_ptr))
+    {
+        dupe = HashMapComplexInit(map_ptr->capacity, map_ptr->resize_multiple);
+    }
+    else
+    {
+        dupe = HashMapInit(map_ptr->capacity, map_ptr->resize_multiple,
+                           map_ptr->key_operations->hashFunction);
+    }
 
     dupe->size = map_ptr->size;
     dupe->collision_count = map_ptr->collision_count;
