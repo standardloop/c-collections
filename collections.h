@@ -406,16 +406,16 @@ extern void TestLinkedList();
 /// @endcond
 // ————————— LINKEDLIST END —————————
 
-// ————————— COMPLEX HASHMAP START —————————
-typedef struct complexHashMapItem
+// ————————— HASHMAP START —————————
+typedef struct hashMapItem
 {
     /** The key for a hashed value. */
     Item *key;
     /** the item hashed to the key. */
     Item *value;
     /** If a collision occurs, the next field - linked list for collisions. */
-    struct complexHashMapItem *next;
-} ComplexHashMapItem;
+    struct hashMapItem *next;
+} HashMapItem;
 
 typedef struct
 {
@@ -431,7 +431,7 @@ typedef struct
     u_int32_t collision_count;
     /** The List entries in the HashMap.
      */
-    ComplexHashMapItem **entries;
+    HashMapItem **entries;
     /** WIP only string keys
      */
     bool is_complex;
@@ -440,43 +440,47 @@ typedef struct
      */
     ItemValueOperations *key_operations;
 
-} ComplexHashMap;
+} HashMap;
 
-extern ComplexHashMap *ComplexHashMapInit(u_int32_t initial_capacity,
-                                          u_int8_t resize_multiple);
+extern HashMap *HashMapInit(u_int32_t initial_capacity,
+                            u_int8_t resize_multiple);
 
-extern ComplexHashMap *ComplexHashMapInitDefault(void);
+extern HashMap *HashMapComplexInit(u_int32_t initial_capacity,
+                                   u_int8_t resize_multiple);
 
-extern u_int32_t ComplexHashMapSize(ComplexHashMap *map);
+extern HashMap *HashMapInitDefault(void);
+extern HashMap *HashMapComplexInitDefault(void);
 
-extern void ComplexHashMapFree(void *map);
+extern u_int32_t HashMapSize(HashMap *map);
 
-extern u_int32_t ComplexHashMapHash(void *map);
+extern void HashMapFree(void *map);
 
-extern char *ComplexHashMapToString(void *map);
+extern u_int32_t HashMapHash(void *map);
 
-extern void ComplexHashMapPrint(void *map);
+extern char *HashMapToString(void *map);
 
-extern bool ComplexHashMapEquivalence(void *map1, void *map2);
+extern void HashMapPrint(void *map);
 
-extern Item *HashMapComplexGet(ComplexHashMap *map, Item *key);
-extern Item *HashMapGet(ComplexHashMap *map, char *key);
+extern bool HashMapEquivalence(void *map1, void *map2);
 
-extern void HashMapComplexInsert(ComplexHashMap *map, Item *key, Item *value);
-extern void HashMapInsert(ComplexHashMap *map, char *key, Item *value);
+extern Item *HashMapComplexGet(HashMap *map, Item *key);
+extern Item *HashMapGet(HashMap *map, char *key);
 
-extern void HashMapComplexRemove(ComplexHashMap *map, Item *key);
-extern void HashMapRemove(ComplexHashMap *map, char *key);
+extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value);
+extern void HashMapInsert(HashMap *map, char *key, Item *value);
 
-extern void *ComplexHashMapDuplicate(void *map);
+extern void HashMapComplexRemove(HashMap *map, Item *key);
+extern void HashMapRemove(HashMap *map, char *key);
 
-extern ItemValueOperations ItemValueComplexHashMapOperations;
-extern const char SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP;
+extern void *HashMapDuplicate(void *map);
+
+extern ItemValueOperations ItemValueHashMapOperations;
+extern const char SL_COLLECTIONS_TYPE_HASHMAP;
 
 /// @cond INTERNAL
-extern void TestComplexHashMap();
+extern void TestHashMap();
 /// @endcond
-// ————————— COMPLEX HASHMAP END —————————
+// ————————— HASHMAP END —————————
 
 // ————————— QUEUE START —————————
 typedef struct

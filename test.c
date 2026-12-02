@@ -33,7 +33,7 @@ int main(void)
 
     TestItem();
     TestList();
-    TestComplexHashMap();
+    TestHashMap();
     TestLinkedList();
     TestStack();
     TestQueue();

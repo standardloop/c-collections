@@ -7,11 +7,10 @@
 
 #include "./collections.h"
 
-static void testComplexHashMapRemove()
+static void testHashMapRemove()
 {
-    ComplexHashMap *map = ComplexHashMapInitDefault();
-    TestCaseVerify(true,
-                   "ensure ComplexHashMapInitDefault returns a non null value",
+    HashMap *map = HashMapInitDefault();
+    TestCaseVerify(true, "ensure HashMapInitDefault returns a non null value",
                    map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
@@ -22,20 +21,20 @@ static void testComplexHashMapRemove()
                                   &ItemValueStringOperations));
     TestCaseVerify(true, "check if inserted item is there",
                    strcmp(HashMapComplexGet(map, key)->value, "value") == 0);
-    TestCaseVerify(true, "ensure maps size is 1", ComplexHashMapSize(map) == 1);
+    TestCaseVerify(true, "ensure maps size is 1", HashMapSize(map) == 1);
 
     HashMapComplexRemove(map, key);
-    TestCaseVerify(true, "ensure ComplexHashMapRemove removed the entry",
+    TestCaseVerify(true, "ensure HashMapRemove removed the entry",
                    HashMapComplexGet(map, key) == NULL);
-    TestCaseVerify(true, "ensure maps size is 0", ComplexHashMapSize(map) == 0);
+    TestCaseVerify(true, "ensure maps size is 0", HashMapSize(map) == 0);
 
     ItemFree(key);
-    ComplexHashMapFree(map);
+    HashMapFree(map);
 }
 
 [[maybe_unused]] static void testTODO()
 {
-    ComplexHashMap *map = ComplexHashMapInitDefault();
+    HashMap *map = HashMapInitDefault();
     TestCaseVerify(true, "", map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
@@ -69,7 +68,7 @@ static void testComplexHashMapRemove()
                           "value_where_list_is_key") == 0);
 
     // complexhashmap as key now
-    ComplexHashMap *map_will_be_key = ComplexHashMapInitDefault();
+    HashMap *map_will_be_key = HashMapInitDefault();
     HashMapComplexInsert(
         map_will_be_key,
         ItemInit(StringInit("key_here"), &SL_COLLECTIONS_TYPE_STRING,
@@ -77,24 +76,23 @@ static void testComplexHashMapRemove()
         ItemInit(StringInit("value_key"), &SL_COLLECTIONS_TYPE_STRING,
                  &ItemValueStringOperations));
 
-    Item *map_key =
-        ItemInit(map_will_be_key, &SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP,
-                 &ItemValueComplexHashMapOperations);
+    Item *map_key = ItemInit(map_will_be_key, &SL_COLLECTIONS_TYPE_HASHMAP,
+                             &ItemValueHashMapOperations);
 
     HashMapComplexInsert(map, map_key,
                          ItemInit(StringInit("value_where_key_is_cmap"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 
-    ComplexHashMapPrint(map);
+    HashMapPrint(map);
     printf("\n");
     fflush(stdout);
-    ComplexHashMapFree(map);
+    HashMapFree(map);
 }
 
-extern void TestComplexHashMap()
+extern void TestHashMap()
 {
-    testComplexHashMapRemove();
+    testHashMapRemove();
     // ---
     testTODO();
 }

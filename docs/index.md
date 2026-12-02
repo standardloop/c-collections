@@ -14,10 +14,10 @@
 | [`List`](#list)                               | The [List](#list) struct, contains a header for size, capacity, and resizing multiple and then a [List](#list) of Items. |
 | [`Queue`](#queue)                             |                                                                                                                          |
 | [`Stack`](#stack)                             |                                                                                                                          |
+| [`HashMap`](#hashmap)                         |                                                                                                                          |
 | [`LinkedList`](#linkedlist)                   |                                                                                                                          |
-| [`ComplexHashMap`](#complexhashmap)           |                                                                                                                          |
+| [`HashMapItem`](#hashmapitem)                 |                                                                                                                          |
 | [`LinkedListNode`](#linkedlistnode)           |                                                                                                                          |
-| [`ComplexHashMapItem`](#complexhashmapitem)   |                                                                                                                          |
 | [`ItemValueOperations`](#itemvalueoperations) |                                                                                                                          |
 
 ## Macros
@@ -950,66 +950,82 @@ bool LinkedListEquivalence(void * list1, void * list2)
 
 ---
 
-### ComplexHashMapInit
+### HashMapInit
 
 ```cpp
-ComplexHashMap * ComplexHashMapInit(u_int32_t initial_capacity, u_int8_t resize_multiple)
+HashMap * HashMapInit(u_int32_t initial_capacity, u_int8_t resize_multiple)
 ```
 
 ---
 
-### ComplexHashMapInitDefault
+### HashMapComplexInit
 
 ```cpp
-ComplexHashMap * ComplexHashMapInitDefault(void)
+HashMap * HashMapComplexInit(u_int32_t initial_capacity, u_int8_t resize_multiple)
 ```
 
 ---
 
-### ComplexHashMapSize
+### HashMapInitDefault
 
 ```cpp
-u_int32_t ComplexHashMapSize(ComplexHashMap * map)
+HashMap * HashMapInitDefault(void)
 ```
 
 ---
 
-### ComplexHashMapFree
+### HashMapComplexInitDefault
 
 ```cpp
-void ComplexHashMapFree(void * map)
+HashMap * HashMapComplexInitDefault(void)
 ```
 
 ---
 
-### ComplexHashMapHash
+### HashMapSize
 
 ```cpp
-u_int32_t ComplexHashMapHash(void * map)
+u_int32_t HashMapSize(HashMap * map)
 ```
 
 ---
 
-### ComplexHashMapToString
+### HashMapFree
 
 ```cpp
-char * ComplexHashMapToString(void * map)
+void HashMapFree(void * map)
 ```
 
 ---
 
-### ComplexHashMapPrint
+### HashMapHash
 
 ```cpp
-void ComplexHashMapPrint(void * map)
+u_int32_t HashMapHash(void * map)
 ```
 
 ---
 
-### ComplexHashMapEquivalence
+### HashMapToString
 
 ```cpp
-bool ComplexHashMapEquivalence(void * map1, void * map2)
+char * HashMapToString(void * map)
+```
+
+---
+
+### HashMapPrint
+
+```cpp
+void HashMapPrint(void * map)
+```
+
+---
+
+### HashMapEquivalence
+
+```cpp
+bool HashMapEquivalence(void * map1, void * map2)
 ```
 
 ---
@@ -1017,7 +1033,7 @@ bool ComplexHashMapEquivalence(void * map1, void * map2)
 ### HashMapComplexGet
 
 ```cpp
-Item * HashMapComplexGet(ComplexHashMap * map, Item * key)
+Item * HashMapComplexGet(HashMap * map, Item * key)
 ```
 
 ---
@@ -1025,7 +1041,7 @@ Item * HashMapComplexGet(ComplexHashMap * map, Item * key)
 ### HashMapGet
 
 ```cpp
-Item * HashMapGet(ComplexHashMap * map, char * key)
+Item * HashMapGet(HashMap * map, char * key)
 ```
 
 ---
@@ -1033,7 +1049,7 @@ Item * HashMapGet(ComplexHashMap * map, char * key)
 ### HashMapComplexInsert
 
 ```cpp
-void HashMapComplexInsert(ComplexHashMap * map, Item * key, Item * value)
+void HashMapComplexInsert(HashMap * map, Item * key, Item * value)
 ```
 
 ---
@@ -1041,7 +1057,7 @@ void HashMapComplexInsert(ComplexHashMap * map, Item * key, Item * value)
 ### HashMapInsert
 
 ```cpp
-void HashMapInsert(ComplexHashMap * map, char * key, Item * value)
+void HashMapInsert(HashMap * map, char * key, Item * value)
 ```
 
 ---
@@ -1049,7 +1065,7 @@ void HashMapInsert(ComplexHashMap * map, char * key, Item * value)
 ### HashMapComplexRemove
 
 ```cpp
-void HashMapComplexRemove(ComplexHashMap * map, Item * key)
+void HashMapComplexRemove(HashMap * map, Item * key)
 ```
 
 ---
@@ -1057,15 +1073,15 @@ void HashMapComplexRemove(ComplexHashMap * map, Item * key)
 ### HashMapRemove
 
 ```cpp
-void HashMapRemove(ComplexHashMap * map, char * key)
+void HashMapRemove(HashMap * map, char * key)
 ```
 
 ---
 
-### ComplexHashMapDuplicate
+### HashMapDuplicate
 
 ```cpp
-void * ComplexHashMapDuplicate(void * map)
+void * HashMapDuplicate(void * map)
 ```
 
 ---
@@ -1280,18 +1296,18 @@ const char SL_COLLECTIONS_TYPE_LINKED_LIST
 
 ---
 
-### ItemValueComplexHashMapOperations
+### ItemValueHashMapOperations
 
 ```cpp
-ItemValueOperations ItemValueComplexHashMapOperations
+ItemValueOperations ItemValueHashMapOperations
 ```
 
 ---
 
-### SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP
+### SL_COLLECTIONS_TYPE_HASHMAP
 
 ```cpp
-const char SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP
+const char SL_COLLECTIONS_TYPE_HASHMAP
 ```
 
 ---
@@ -1526,50 +1542,21 @@ Type: [`List`](#list) *
 int64_t top
 ```
 
-## LinkedList
+## HashMap
 
 ```cpp
-struct LinkedList
-```
-
-### Public Attributes
-
-| Return             | Name              | Description |
-| ------------------ | ----------------- | ----------- |
-| `LinkedListNode *` | [`head`](#head-1) |             |
-| `u_int32_t`        | [`size`](#size-2) |             |
-
----
-
-#### head
-
-```cpp
-LinkedListNode * head
-```
-
----
-
-#### size
-
-```cpp
-u_int32_t size
-```
-
-## ComplexHashMap
-
-```cpp
-struct ComplexHashMap
+struct HashMap
 ```
 
 ### Public Attributes
 
 | Return                  | Name                                    | Description                                                                      |
 | ----------------------- | --------------------------------------- | -------------------------------------------------------------------------------- |
-| `u_int32_t`             | [`size`](#size-3)                       | The current size (number of entries) of the HashMap.                             |
+| `u_int32_t`             | [`size`](#size-2)                       | The current size (number of entries) of the HashMap.                             |
 | `u_int32_t`             | [`capacity`](#capacity-1)               | How large the HashMap can get before it needs to be resized.                     |
 | `u_int8_t`              | [`resize_multiple`](#resize_multiple-1) | If the HashMap needs to be resized, what should the resizing multiple be         |
 | `u_int32_t`             | [`collision_count`](#collision_count)   | How many collisions have occured.                                                |
-| `ComplexHashMapItem **` | [`entries`](#entries)                   | The [List](#list) entries in the HashMap.                                        |
+| `HashMapItem **`        | [`entries`](#entries)                   | The [List](#list) entries in the HashMap.                                        |
 | `bool`                  | [`is_complex`](#is_complex)             | WIP only string keys                                                             |
 | `ItemValueOperations *` | [`key_operations`](#key_operations)     | The function this HashMap uses to Hash strings, only used if is_complex is false |
 
@@ -1618,7 +1605,7 @@ How many collisions have occured.
 #### entries
 
 ```cpp
-ComplexHashMapItem ** entries
+HashMapItem ** entries
 ```
 
 The [List](#list) entries in the HashMap.
@@ -1643,50 +1630,48 @@ ItemValueOperations * key_operations
 
 The function this HashMap uses to Hash strings, only used if is_complex is false
 
-## LinkedListNode
+## LinkedList
 
 ```cpp
-struct LinkedListNode
+struct LinkedList
 ```
 
 ### Public Attributes
 
-| Return                    | Name              | Description |
-| ------------------------- | ----------------- | ----------- |
-| `struct linkedListNode *` | [`next`](#next)   |             |
-| [`Item`](#item) *         | [`item`](#item-1) |             |
+| Return             | Name              | Description |
+| ------------------ | ----------------- | ----------- |
+| `LinkedListNode *` | [`head`](#head-1) |             |
+| `u_int32_t`        | [`size`](#size-3) |             |
 
 ---
 
-#### next
+#### head
 
 ```cpp
-struct linkedListNode * next
+LinkedListNode * head
 ```
 
 ---
 
-#### item
+#### size
 
 ```cpp
-Item * item
+u_int32_t size
 ```
 
-Type: [`Item`](#item) *
-
-## ComplexHashMapItem
+## HashMapItem
 
 ```cpp
-struct ComplexHashMapItem
+struct HashMapItem
 ```
 
 ### Public Attributes
 
-| Return                        | Name                | Description                                                         |
-| ----------------------------- | ------------------- | ------------------------------------------------------------------- |
-| [`Item`](#item) *             | [`key`](#key)       | The key for a hashed value.                                         |
-| [`Item`](#item) *             | [`value`](#value-1) | the item hashed to the key.                                         |
-| `struct complexHashMapItem *` | [`next`](#next-1)   | If a collision occurs, the next field - linked list for collisions. |
+| Return                 | Name                | Description                                                         |
+| ---------------------- | ------------------- | ------------------------------------------------------------------- |
+| [`Item`](#item) *      | [`key`](#key)       | The key for a hashed value.                                         |
+| [`Item`](#item) *      | [`value`](#value-1) | the item hashed to the key.                                         |
+| `struct hashMapItem *` | [`next`](#next)     | If a collision occurs, the next field - linked list for collisions. |
 
 ---
 
@@ -1717,10 +1702,41 @@ the item hashed to the key.
 #### next
 
 ```cpp
-struct complexHashMapItem * next
+struct hashMapItem * next
 ```
 
 If a collision occurs, the next field - linked list for collisions.
+
+## LinkedListNode
+
+```cpp
+struct LinkedListNode
+```
+
+### Public Attributes
+
+| Return                    | Name              | Description |
+| ------------------------- | ----------------- | ----------- |
+| `struct linkedListNode *` | [`next`](#next-1) |             |
+| [`Item`](#item) *         | [`item`](#item-1) |             |
+
+---
+
+#### next
+
+```cpp
+struct linkedListNode * next
+```
+
+---
+
+#### item
+
+```cpp
+Item * item
+```
+
+Type: [`Item`](#item) *
 
 ## ItemValueOperations
 
