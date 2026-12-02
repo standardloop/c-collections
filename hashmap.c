@@ -191,6 +191,11 @@ extern HashMap *HashMapInitDefault()
 
 extern void HashMapInsert(HashMap *map, char *key, Item *value)
 {
+    if (IsHashMapComplex(map))
+    {
+        // FIXME, errno here
+        return;
+    }
     return HashMapComplexInsert(map,
                                 ItemInit(StringInit(key),
                                          &SL_COLLECTIONS_TYPE_STRING,
@@ -204,6 +209,11 @@ extern void HashMapInsert(HashMap *map, char *key, Item *value)
 // if there are collisions, we will have to get fancy, but if none it is simple
 extern Item *HashMapGet(HashMap *map, char *key)
 {
+    if (IsHashMapComplex(map))
+    {
+        // FIXME, errno here
+        return NULL;
+    }
     Item *temp_key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
                                    map->key_operations);
 
@@ -218,6 +228,11 @@ extern Item *HashMapGet(HashMap *map, char *key)
 // if there are collisions, we will have to get fancy, but if none it is simple
 extern void HashMapRemove(HashMap *map, char *key)
 {
+    if (IsHashMapComplex(map))
+    {
+        // FIXME, errno here
+        return;
+    }
     Item *temp_key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
                                    map->key_operations);
 
@@ -515,7 +530,7 @@ extern Item *HashMapComplexGet(HashMap *map, Item *key)
 
 extern bool IsHashMapComplex(HashMap *map)
 {
-    return map->is_complex == true;
+    return map != NULL && map->is_complex == true;
 }
 
 extern void *HashMapDuplicate(void *map)
