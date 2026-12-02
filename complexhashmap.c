@@ -14,25 +14,24 @@
 
 #include "./collections.h"
 
-static HashMapItem *complexHashMapItemInit(Item *key, Item *item);
-static void complexHashMapItemFree(HashMapItem *hashmap_item, bool deep);
-static HashMapItem **complexHashMapEntriesInit(u_int32_t capacity);
-static HashMapItem *complexHashMapItemDuplicate(HashMapItem *hashmap_item);
+static HashMapItem *hashMapItemInit(Item *key, Item *item);
+static void hashMapItemFree(HashMapItem *hashmap_item, bool deep);
+static HashMapItem **hashMapEntriesInit(u_int32_t capacity);
+static HashMapItem *hashMapItemDuplicate(HashMapItem *hashmap_item);
 
 static inline bool isHashMapFull(HashMap *map);
 
-static void complexHashMapFreeEntryList(HashMapItem *, bool);
-static void complexHashMapFreeEntries(HashMapItem **, u_int32_t, bool, bool);
-static void complexHashMapPrintEntry(HashMapItem *);
+static void hashMapFreeEntryList(HashMapItem *, bool);
+static void hashMapFreeEntries(HashMapItem **, u_int32_t, bool, bool);
+static void hashMapPrintEntry(HashMapItem *);
 
-static bool complexHashMapEntriesInsert(HashMapItem **, u_int32_t,
-                                        HashMapItem *);
+static bool hashMapEntriesInsert(HashMapItem **, u_int32_t, HashMapItem *);
 
-static void complexHashMapResize(HashMap *map);
+static void hashMapResize(HashMap *map);
 
-extern HashMapItem *complexHashMapGetHashMapItem(HashMap *map, Item *key);
+extern HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key);
 
-static void complexHashMapItemPrint(HashMapItem *hashmap_item);
+static void hashMapItemPrint(HashMapItem *hashmap_item);
 
 static u_int32_t defaultHashFunction(void *key);
 
@@ -59,7 +58,7 @@ static u_int32_t defaultHashFunction(void *key)
     return hash;
 }
 
-static void complexHashMapItemPrint(HashMapItem *hashmap_item)
+static void hashMapItemPrint(HashMapItem *hashmap_item)
 {
     if (hashmap_item != NULL && hashmap_item->value != NULL)
     {
@@ -67,7 +66,7 @@ static void complexHashMapItemPrint(HashMapItem *hashmap_item)
     }
 }
 
-static void complexHashMapPrintEntry(HashMapItem *entry)
+static void hashMapPrintEntry(HashMapItem *entry)
 {
     if (entry == NULL || entry->value == NULL || entry->key == NULL)
     {
@@ -82,7 +81,7 @@ static void complexHashMapPrintEntry(HashMapItem *entry)
             // printf("\"%s\": ", iterator->key);
             ItemPrint(iterator->key);
             printf(": ");
-            complexHashMapItemPrint(iterator);
+            hashMapItemPrint(iterator);
         }
         iterator = iterator->next;
         if (iterator != NULL)
@@ -92,7 +91,7 @@ static void complexHashMapPrintEntry(HashMapItem *entry)
     }
 }
 
-static HashMapItem *complexHashMapItemInit(Item *key, Item *value)
+static HashMapItem *hashMapItemInit(Item *key, Item *value)
 {
     if (key == NULL || value == NULL)
     {
@@ -110,7 +109,7 @@ static HashMapItem *complexHashMapItemInit(Item *key, Item *value)
     return hashmap_item;
 }
 
-static void complexHashMapItemFree(HashMapItem *hashmap_item, bool deep)
+static void hashMapItemFree(HashMapItem *hashmap_item, bool deep)
 {
     if (hashmap_item != NULL)
     {
@@ -123,7 +122,7 @@ static void complexHashMapItemFree(HashMapItem *hashmap_item, bool deep)
     }
 }
 
-static HashMapItem *complexHashMapItemDuplicate(HashMapItem *hashmap_item)
+static HashMapItem *hashMapItemDuplicate(HashMapItem *hashmap_item)
 {
     if (hashmap_item == NULL)
     {
@@ -131,15 +130,15 @@ static HashMapItem *complexHashMapItemDuplicate(HashMapItem *hashmap_item)
     }
 
     // create the head first
-    HashMapItem *dupe = complexHashMapItemInit(
-        ItemDuplicate(hashmap_item->key), ItemDuplicate(hashmap_item->value));
+    HashMapItem *dupe = hashMapItemInit(ItemDuplicate(hashmap_item->key),
+                                        ItemDuplicate(hashmap_item->value));
 
     HashMapItem *dupe_itr = dupe;
 
     HashMapItem *item_itr = hashmap_item->next;
     while (item_itr != NULL)
     {
-        HashMapItem *collision_dupe = complexHashMapItemInit(
+        HashMapItem *collision_dupe = hashMapItemInit(
             ItemDuplicate(item_itr->key), ItemDuplicate(item_itr->value));
         dupe_itr->next = collision_dupe;
 
@@ -149,7 +148,7 @@ static HashMapItem *complexHashMapItemDuplicate(HashMapItem *hashmap_item)
     return dupe;
 }
 
-static HashMapItem **complexHashMapEntriesInit(u_int32_t capacity)
+static HashMapItem **hashMapEntriesInit(u_int32_t capacity)
 {
     HashMapItem **entries = malloc(sizeof(HashMapItem *) * capacity);
     if (entries == NULL)
@@ -250,7 +249,7 @@ extern HashMap *HashMapComplexInit(u_int32_t initial_capacity,
     map->collision_count = 0;
     map->capacity = initial_capacity;
     map->is_complex = true;
-    map->entries = complexHashMapEntriesInit(initial_capacity);
+    map->entries = hashMapEntriesInit(initial_capacity);
 
     if (map->entries == NULL)
     {
@@ -271,8 +270,8 @@ static inline bool isHashMapFull(HashMap *map)
     return map->capacity == map->size;
 }
 
-static bool complexHashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
-                                        HashMapItem *entry)
+static bool hashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
+                                 HashMapItem *entry)
 {
     // FIXME: may have to use enum for return values
     // collision, no collision, or error
@@ -302,7 +301,7 @@ static bool complexHashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
         {
             entry->next = collision->next;
             collision->next = NULL;
-            complexHashMapItemFree(collision, true);
+            hashMapItemFree(collision, true);
             entries[index] = entry;
             return true;
         }
@@ -317,7 +316,7 @@ static bool complexHashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
             {
                 entry->next = collision->next;
                 collision->next = NULL;
-                complexHashMapItemFree(collision, true);
+                hashMapItemFree(collision, true);
                 entries[index] = entry;
                 return true;
             }
@@ -330,8 +329,8 @@ static bool complexHashMapEntriesInsert(HashMapItem **entries, u_int32_t index,
     return true;
 }
 
-static void complexHashMapFreeEntries(HashMapItem **entries, u_int32_t size,
-                                      bool deep, bool entry_values)
+static void hashMapFreeEntries(HashMapItem **entries, u_int32_t size, bool deep,
+                               bool entry_values)
 {
     if (entries != NULL)
     {
@@ -341,7 +340,7 @@ static void complexHashMapFreeEntries(HashMapItem **entries, u_int32_t size,
             {
                 if (entries[i] != NULL)
                 {
-                    complexHashMapFreeEntryList(entries[i], entry_values);
+                    hashMapFreeEntryList(entries[i], entry_values);
                     entries[i] = NULL;
                 }
             }
@@ -350,7 +349,7 @@ static void complexHashMapFreeEntries(HashMapItem **entries, u_int32_t size,
     }
 }
 
-static void complexHashMapFreeEntryList(HashMapItem *entry, bool deep)
+static void hashMapFreeEntryList(HashMapItem *entry, bool deep)
 {
     if (entry == NULL)
     {
@@ -364,12 +363,12 @@ static void complexHashMapFreeEntryList(HashMapItem *entry, bool deep)
         entry = entry->next;
         if (temp != NULL)
         {
-            complexHashMapItemFree(temp, deep);
+            hashMapItemFree(temp, deep);
         }
     }
 }
 
-static void complexHashMapResize(HashMap *map)
+static void hashMapResize(HashMap *map)
 {
     // printf("hashMapResize\n");
     // fflush(stdout);
@@ -383,7 +382,7 @@ static void complexHashMapResize(HashMap *map)
     u_int32_t new_size = 0;
     u_int32_t new_collision_count = 0;
 
-    HashMapItem **new_entries = complexHashMapEntriesInit(new_capacity);
+    HashMapItem **new_entries = hashMapEntriesInit(new_capacity);
 
     if (new_entries == NULL)
     {
@@ -398,12 +397,12 @@ static void complexHashMapResize(HashMap *map)
         while (iterator != NULL)
         {
             HashMapItem *new_entry =
-                complexHashMapItemInit(iterator->key, iterator->value);
+                hashMapItemInit(iterator->key, iterator->value);
 
             u_int32_t new_index = ItemHash(iterator->key) % new_capacity;
 
             bool collision =
-                complexHashMapEntriesInsert(new_entries, new_index, new_entry);
+                hashMapEntriesInsert(new_entries, new_index, new_entry);
             if (!collision)
             {
                 new_size++;
@@ -414,10 +413,10 @@ static void complexHashMapResize(HashMap *map)
             }
             HashMapItem *temp = iterator;
             iterator = iterator->next;
-            complexHashMapItemFree(temp, false);
+            hashMapItemFree(temp, false);
         }
     }
-    complexHashMapFreeEntries(map->entries, map->capacity, false, false);
+    hashMapFreeEntries(map->entries, map->capacity, false, false);
 
     map->size = new_size;
     map->collision_count = new_collision_count;
@@ -434,7 +433,7 @@ extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value)
     }
     if (isHashMapFull(map))
     {
-        complexHashMapResize(map);
+        hashMapResize(map);
     }
 
     u_int32_t index = ItemHash(key) % map->capacity;
@@ -452,8 +451,8 @@ extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value)
         Log(ERROR, "key_duplicate is NULL");
         return;
     }
-    bool collision = complexHashMapEntriesInsert(
-        map->entries, index, complexHashMapItemInit(key_duplicate, value));
+    bool collision = hashMapEntriesInsert(
+        map->entries, index, hashMapItemInit(key_duplicate, value));
     if (collision)
     {
         map->collision_count++;
@@ -464,7 +463,7 @@ extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value)
     }
 }
 
-extern HashMapItem *complexHashMapGetHashMapItem(HashMap *map, Item *key)
+extern HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key)
 {
     if (map == NULL || key == NULL)
     {
@@ -505,7 +504,7 @@ extern Item *HashMapComplexGet(HashMap *map, Item *key)
         errno = EINVAL;
         return NULL;
     }
-    HashMapItem *hashmap_item = complexHashMapGetHashMapItem(map, key);
+    HashMapItem *hashmap_item = hashMapGetHashMapItem(map, key);
     if (hashmap_item ==
         NULL) // || hashmap_item->value == NULL) // think about this more
     {
@@ -544,7 +543,7 @@ extern void *HashMapDuplicate(void *map)
 
     for (u_int64_t i = 0; i < map_ptr->capacity; i++)
     {
-        dupe->entries[i] = complexHashMapItemDuplicate(map_ptr->entries[i]);
+        dupe->entries[i] = hashMapItemDuplicate(map_ptr->entries[i]);
     }
     return dupe;
 }
@@ -564,7 +563,7 @@ extern void HashMapPrint(void *map)
         HashMapItem *entry = map_ptr->entries[i];
         if (entry != NULL)
         {
-            complexHashMapPrintEntry(entry);
+            hashMapPrintEntry(entry);
             if (entry_count < map_ptr->size - 1)
             {
                 printf(", ");
@@ -667,8 +666,7 @@ extern void HashMapFree(void *map)
         HashMap *map_ptr = (HashMap *)map;
         if (map_ptr->entries != NULL)
         {
-            complexHashMapFreeEntries(map_ptr->entries, map_ptr->capacity, true,
-                                      true);
+            hashMapFreeEntries(map_ptr->entries, map_ptr->capacity, true, true);
             map_ptr->entries = NULL;
         }
         free(map);
@@ -785,7 +783,7 @@ extern void HashMapComplexRemove(HashMap *map, Item *key)
     }
     if (entry->next == NULL)
     {
-        complexHashMapItemFree(entry, true);
+        hashMapItemFree(entry, true);
         map->entries[index] = NULL;
         map->size--;
         return;
@@ -795,7 +793,7 @@ extern void HashMapComplexRemove(HashMap *map, Item *key)
         HashMapItem *temp = entry;
         map->entries[index] = entry->next;
         entry->next = NULL;
-        complexHashMapItemFree(temp, true);
+        hashMapItemFree(temp, true);
         map->collision_count--;
         return;
     }
@@ -808,7 +806,7 @@ extern void HashMapComplexRemove(HashMap *map, Item *key)
         {
             iterator_prev->next = iterator->next;
             map->entries[index] = iterator_prev;
-            complexHashMapItemFree(iterator, true);
+            hashMapItemFree(iterator, true);
             map->collision_count--;
             break;
         }
