@@ -16,17 +16,17 @@ static void testComplexHashMapRemove()
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
                          &ItemValueStringOperations);
-    ComplexHashMapInsert(map, key,
+    HashMapComplexInsert(map, key,
                          ItemInit(StringInit("value"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
     TestCaseVerify(true, "check if inserted item is there",
-                   strcmp(ComplexHashMapGet(map, key)->value, "value") == 0);
+                   strcmp(HashMapComplexGet(map, key)->value, "value") == 0);
     TestCaseVerify(true, "ensure maps size is 1", ComplexHashMapSize(map) == 1);
 
-    ComplexHashMapRemove(map, key);
+    HashMapComplexRemove(map, key);
     TestCaseVerify(true, "ensure ComplexHashMapRemove removed the entry",
-                   ComplexHashMapGet(map, key) == NULL);
+                   HashMapComplexGet(map, key) == NULL);
     TestCaseVerify(true, "ensure maps size is 0", ComplexHashMapSize(map) == 0);
 
     ItemFree(key);
@@ -40,12 +40,12 @@ static void testComplexHashMapRemove()
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
                          &ItemValueStringOperations);
-    ComplexHashMapInsert(map, key,
+    HashMapComplexInsert(map, key,
                          ItemInit(StringInit("value"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
     TestCaseVerify(true, "check if inserted item is there",
-                   strcmp(ComplexHashMapGet(map, key)->value, "value") == 0);
+                   strcmp(HashMapComplexGet(map, key)->value, "value") == 0);
 
     // this is getting crazy
 
@@ -59,18 +59,18 @@ static void testComplexHashMapRemove()
 
     Item *list_key =
         ItemInit(list, &SL_COLLECTIONS_TYPE_LIST, &ItemValueListOperations);
-    ComplexHashMapInsert(map, list_key,
+    HashMapComplexInsert(map, list_key,
                          ItemInit(StringInit("value_where_list_is_key"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
 
     TestCaseVerify(true, "check if inserted item is there with list key",
-                   strcmp(ComplexHashMapGet(map, list_key)->value,
+                   strcmp(HashMapComplexGet(map, list_key)->value,
                           "value_where_list_is_key") == 0);
 
     // complexhashmap as key now
     ComplexHashMap *map_will_be_key = ComplexHashMapInitDefault();
-    ComplexHashMapInsert(
+    HashMapComplexInsert(
         map_will_be_key,
         ItemInit(StringInit("key_here"), &SL_COLLECTIONS_TYPE_STRING,
                  &ItemValueStringOperations),
@@ -81,7 +81,7 @@ static void testComplexHashMapRemove()
         ItemInit(map_will_be_key, &SL_COLLECTIONS_TYPE_COMPLEX_HASHMAP,
                  &ItemValueComplexHashMapOperations);
 
-    ComplexHashMapInsert(map, map_key,
+    HashMapComplexInsert(map, map_key,
                          ItemInit(StringInit("value_where_key_is_cmap"),
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));

@@ -204,9 +204,9 @@ extern ComplexHashMap *HashMapInitDefaultWIP()
     return map;
 }
 
-extern void ComplexHashMapInsertWIP(ComplexHashMap *map, char *key, Item *value)
+extern void HashMapInsert(ComplexHashMap *map, char *key, Item *value)
 {
-    return ComplexHashMapInsert(map,
+    return HashMapComplexInsert(map,
                                 ItemInit(StringInit(key),
                                          &SL_COLLECTIONS_TYPE_STRING,
                                          map->key_operations),
@@ -217,12 +217,12 @@ extern void ComplexHashMapInsertWIP(ComplexHashMap *map, char *key, Item *value)
 // a lot of allocations just for a lookup
 // in the future, we can just hash the key and check the map to see
 // if there are collisions, we will have to get fancy, but if none it is simple
-extern Item *ComplexHashMapGetWIP(ComplexHashMap *map, char *key)
+extern Item *HashMapGet(ComplexHashMap *map, char *key)
 {
     Item *temp_key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
                                    map->key_operations);
 
-    Item *return_val = ComplexHashMapGet(map, temp_key_item);
+    Item *return_val = HashMapComplexGet(map, temp_key_item);
     ItemFree(temp_key_item);
     return return_val;
 }
@@ -231,12 +231,12 @@ extern Item *ComplexHashMapGetWIP(ComplexHashMap *map, char *key)
 // a lot of allocations just for a remove
 // in the future, we can just hash the key and check the map to see
 // if there are collisions, we will have to get fancy, but if none it is simple
-extern void ComplexHashMapRemoveWIP(ComplexHashMap *map, char *key)
+extern void HashMapRemove(ComplexHashMap *map, char *key)
 {
     Item *temp_key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
                                    map->key_operations);
 
-    ComplexHashMapRemove(map, temp_key_item);
+    HashMapComplexRemove(map, temp_key_item);
     ItemFree(temp_key_item);
 }
 
@@ -268,7 +268,7 @@ extern ComplexHashMap *ComplexHashMapInit(u_int32_t initial_capacity,
 
     if (map->entries == NULL)
     {
-        HashMapFree(map);
+        ComplexHashMapFree(map);
         return NULL;
     }
 
@@ -441,7 +441,7 @@ static void complexHashMapResize(ComplexHashMap *map)
     map->entries = new_entries;
 }
 
-extern void ComplexHashMapInsert(ComplexHashMap *map, Item *key, Item *value)
+extern void HashMapComplexInsert(ComplexHashMap *map, Item *key, Item *value)
 {
     if (map == NULL || key == NULL || value == NULL)
     {
@@ -516,7 +516,7 @@ complexHashMapGetComplexHashMapItem(ComplexHashMap *map, Item *key)
     return NULL;
 }
 
-extern Item *ComplexHashMapGet(ComplexHashMap *map, Item *key)
+extern Item *HashMapComplexGet(ComplexHashMap *map, Item *key)
 {
     if (map == NULL || key == NULL)
     {
@@ -777,7 +777,7 @@ extern u_int32_t ComplexHashMapHash(void *map)
     return 1;
 }
 
-extern void ComplexHashMapRemove(ComplexHashMap *map, Item *key)
+extern void HashMapComplexRemove(ComplexHashMap *map, Item *key)
 {
     if (map == NULL || (key == NULL))
     {

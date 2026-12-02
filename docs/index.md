@@ -8,19 +8,17 @@
 
 ## Classes
 
-| Name                                          | Description                                                                                                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Item`](#item)                               | The [Item](#item) struct, contains a value of any kind, and a function to free the value and print the value.                                           |
-| [`List`](#list)                               | The [List](#list) struct, contains a header for size, capacity, and resizing multiple and then a [List](#list) of Items.                                |
-| [`Queue`](#queue)                             |                                                                                                                                                         |
-| [`Stack`](#stack)                             |                                                                                                                                                         |
-| [`HashMap`](#hashmap)                         | The [HashMap](#hashmap) struct, contains a header for size, capacity, and resizing multiple. Has a list of entries and a pointer to a hashing function. |
-| [`LinkedList`](#linkedlist)                   |                                                                                                                                                         |
-| [`HashMapItem`](#hashmapitem)                 | The [HashMap](#hashmap)[Item](#item) struct. Contains the key, the value, and a next field for collisions.                                              |
-| [`ComplexHashMap`](#complexhashmap)           |                                                                                                                                                         |
-| [`LinkedListNode`](#linkedlistnode)           |                                                                                                                                                         |
-| [`ComplexHashMapItem`](#complexhashmapitem)   |                                                                                                                                                         |
-| [`ItemValueOperations`](#itemvalueoperations) |                                                                                                                                                         |
+| Name                                          | Description                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`Item`](#item)                               | The [Item](#item) struct, contains a value of any kind, and a function to free the value and print the value.            |
+| [`List`](#list)                               | The [List](#list) struct, contains a header for size, capacity, and resizing multiple and then a [List](#list) of Items. |
+| [`Queue`](#queue)                             |                                                                                                                          |
+| [`Stack`](#stack)                             |                                                                                                                          |
+| [`LinkedList`](#linkedlist)                   |                                                                                                                          |
+| [`ComplexHashMap`](#complexhashmap)           |                                                                                                                          |
+| [`LinkedListNode`](#linkedlistnode)           |                                                                                                                          |
+| [`ComplexHashMapItem`](#complexhashmapitem)   |                                                                                                                          |
+| [`ItemValueOperations`](#itemvalueoperations) |                                                                                                                          |
 
 ## Macros
 
@@ -87,16 +85,6 @@ using ItemValueEquivalenceFunction = bool
 ```cpp
 using ItemValueHashFunction = u_int32_t
 ```
-
----
-
-### HashFunction
-
-```cpp
-using HashFunction = u_int32_t
-```
-
-A Function that takes key and a capacity and hashes the key to return an index.
 
 ## Functions
 
@@ -730,237 +718,6 @@ Print info of the [List](#list) (current size, etc...).
 
 ---
 
-### HashMapItemInit
-
-```cpp
-HashMapItem * HashMapItemInit(char * key, Item * item)
-```
-
-Initializes as [HashMapItem](#hashmapitem).
-
-#### Returns
-
-The Initialized [HashMapItem](#hashmapitem).
-
-#### Parameters
-
-| Parameter | Type              | Description                                    |
-| --------- | ----------------- | ---------------------------------------------- |
-| `key`     | `char *`          | The string key of [HashMapItem](#hashmapitem). |
-| `item`    | [`Item`](#item) * | The corresponding value to the hashed key.     |
-
----
-
-### HashMapItemDuplicate
-
-```cpp
-HashMapItem * HashMapItemDuplicate(HashMapItem * hashmap_item)
-```
-
----
-
-### HashMapItemFree
-
-```cpp
-void HashMapItemFree(HashMapItem * hashmap_item, bool deep)
-```
-
-Frees a [HashMapItem](#hashmapitem), can optional deep free by freeing the [Item](#item) as well.
-
-#### Parameters
-
-| Parameter      | Type                            | Description                                                              |
-| -------------- | ------------------------------- | ------------------------------------------------------------------------ |
-| `hashmap_item` | [`HashMapItem`](#hashmapitem) * | The [HashMapItem](#hashmapitem) to free.                                 |
-| `deep`         | `bool`                          | If true, will free the [Item](#item) in the [HashMapItem](#hashmapitem). |
-
----
-
-### HashMapItemPrint
-
-```cpp
-void HashMapItemPrint(HashMapItem * hashmap_item)
-```
-
-Prints a [HashMapItem](#hashmapitem).
-
-#### Parameters
-
-| Parameter      | Type                            | Description                               |
-| -------------- | ------------------------------- | ----------------------------------------- |
-| `hashmap_item` | [`HashMapItem`](#hashmapitem) * | The [HashMapItem](#hashmapitem) to print. |
-
----
-
-### HashMapGet
-
-```cpp
-HashMapItem * HashMapGet(HashMap * map, char * key)
-```
-
-Get a [HashMapItem](#hashmapitem) based on a key.
-
-#### Returns
-
-The [HashMapItem](#hashmapitem) from the [HashMap](#hashmap) (if found).
-
-#### Parameters
-
-| Parameter | Type                    | Description                           |
-| --------- | ----------------------- | ------------------------------------- |
-| `map`     | [`HashMap`](#hashmap) * | The [HashMap](#hashmap) to look into. |
-| `key`     | `char *`                | the key to use to look up the item.   |
-
----
-
-### HashMapInit
-
-```cpp
-HashMap * HashMapInit(u_int32_t initial_capacity, u_int8_t resize_multiple, HashFunction * hashFunction, bool force_lowercase)
-```
-
-Initialize a fresh [HashMap](#hashmap).
-
-#### Returns
-
-The initialized [HashMap](#hashmap).
-
-#### Parameters
-
-| Parameter          | Type                              | Description                                                                |
-| ------------------ | --------------------------------- | -------------------------------------------------------------------------- |
-| `initial_capacity` | `u_int32_t`                       | The starting capacity of the [HashMap](#hashmap).                          |
-| `resize_multiple`  | `u_int8_t`                        | What resizing multiple to use when the [HashMap](#hashmap) is at capacity. |
-| `hashFunction`     | [`HashFunction`](#hashfunction) * | A pointer to a function for hashing string to an index.                    |
-| `force_lowercase`  | `bool`                            | Do we want to force lowercase conversion for all keys.                     |
-
----
-
-### HashMapInitDefault
-
-```cpp
-HashMap * HashMapInitDefault(void)
-```
-
-Initialize a fresh [HashMap](#hashmap) with sane defaults, see HashMapInit for more customization.
-
-#### Returns
-
-The initialized [HashMap](#hashmap).
-
----
-
-### HashMapFree
-
-```cpp
-void HashMapFree(void * map)
-```
-
-Frees a [HashMap](#hashmap).
-
-#### Parameters
-
-| Parameter | Type     | Description                                   |
-| --------- | -------- | --------------------------------------------- |
-| `map`     | `void *` | The [HashMap](#hashmap) that should be freed. |
-
----
-
-### HashMapPrint
-
-```cpp
-void HashMapPrint(void * map)
-```
-
----
-
-### HashMapToString
-
-```cpp
-char * HashMapToString(void * map)
-```
-
----
-
-### HashMapDuplicate
-
-```cpp
-void * HashMapDuplicate(void * map)
-```
-
----
-
-### HashMapEquivalence
-
-```cpp
-bool HashMapEquivalence(void * map1, void * map2)
-```
-
----
-
-### HashMapHash
-
-```cpp
-u_int32_t HashMapHash(void * map)
-```
-
----
-
-### HashMapInsert
-
-```cpp
-void HashMapInsert(HashMap * map, HashMapItem * entry)
-```
-
-Insert a [HashMapItem](#hashmapitem) into a [HashMap](#hashmap).
-
-#### Parameters
-
-| Parameter | Type                            | Description                                                                        |
-| --------- | ------------------------------- | ---------------------------------------------------------------------------------- |
-| `map`     | [`HashMap`](#hashmap) *         | The [HashMap](#hashmap) that should be inserted into.                              |
-| `entry`   | [`HashMapItem`](#hashmapitem) * | The [HashMapItem](#hashmapitem) entry to be inserted into the [HashMap](#hashmap). |
-
----
-
-### HashMapRemove
-
-```cpp
-void HashMapRemove(HashMap * map, char * key)
-```
-
-Remove a [HashMapItem](#hashmapitem) from a [HashMap](#hashmap).
-
-#### Parameters
-
-| Parameter | Type                    | Description                                                                        |
-| --------- | ----------------------- | ---------------------------------------------------------------------------------- |
-| `map`     | [`HashMap`](#hashmap) * | The [HashMap](#hashmap) that will have a [HashMapItem](#hashmapitem) removed from. |
-| `key`     | `char *`                | The key of the [HashMapItem](#hashmapitem) to be removed.                          |
-
----
-
-### HashMapGetValueDirect
-
-```cpp
-void * HashMapGetValueDirect(HashMap * map, char * key)
-```
-
-Get a value directly from a lookup instead of receiving [HashMapItem](#hashmapitem) then unwrapping to [Item](#item), then unwarapping to value.
-
-#### Returns
-
-The direct void * value.
-
-#### Parameters
-
-| Parameter | Type                    | Description                           |
-| --------- | ----------------------- | ------------------------------------- |
-| `map`     | [`HashMap`](#hashmap) * | The [HashMap](#hashmap) to look into. |
-| `key`     | `char *`                | The lookup key.                       |
-
----
-
 ### StackInit
 
 ```cpp
@@ -1257,26 +1014,50 @@ bool ComplexHashMapEquivalence(void * map1, void * map2)
 
 ---
 
-### ComplexHashMapGet
+### HashMapComplexGet
 
 ```cpp
-Item * ComplexHashMapGet(ComplexHashMap * map, Item * key)
+Item * HashMapComplexGet(ComplexHashMap * map, Item * key)
 ```
 
 ---
 
-### ComplexHashMapInsert
+### HashMapGet
 
 ```cpp
-void ComplexHashMapInsert(ComplexHashMap * map, Item * key, Item * value)
+Item * HashMapGet(ComplexHashMap * map, char * key)
 ```
 
 ---
 
-### ComplexHashMapRemove
+### HashMapComplexInsert
 
 ```cpp
-void ComplexHashMapRemove(ComplexHashMap * map, Item * key)
+void HashMapComplexInsert(ComplexHashMap * map, Item * key, Item * value)
+```
+
+---
+
+### HashMapInsert
+
+```cpp
+void HashMapInsert(ComplexHashMap * map, char * key, Item * value)
+```
+
+---
+
+### HashMapComplexRemove
+
+```cpp
+void HashMapComplexRemove(ComplexHashMap * map, Item * key)
+```
+
+---
+
+### HashMapRemove
+
+```cpp
+void HashMapRemove(ComplexHashMap * map, char * key)
 ```
 
 ---
@@ -1463,22 +1244,6 @@ ItemValueOperations ItemValueListOperations
 
 ```cpp
 const char SL_COLLECTIONS_TYPE_LIST
-```
-
----
-
-### ItemValueHashMapOperations
-
-```cpp
-ItemValueOperations ItemValueHashMapOperations
-```
-
----
-
-### SL_COLLECTIONS_TYPE_HASHMAP
-
-```cpp
-const char SL_COLLECTIONS_TYPE_HASHMAP
 ```
 
 ---
@@ -1761,104 +1526,6 @@ Type: [`List`](#list) *
 int64_t top
 ```
 
-## HashMap
-
-```cpp
-#include <standardloop/collections.h>
-```
-
-```cpp
-struct HashMap
-```
-
-The [HashMap](#hashmap) struct, contains a header for size, capacity, and resizing multiple. Has a list of entries and a pointer to a hashing function.
-
-### Public Attributes
-
-| Return                            | Name                                    | Description                                                                                           |
-| --------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `u_int32_t`                       | [`size`](#size-2)                       | The current size (number of entries) of the [HashMap](#hashmap).                                      |
-| `u_int32_t`                       | [`capacity`](#capacity-1)               | How large the [HashMap](#hashmap) can get before it needs to be resized.                              |
-| `u_int8_t`                        | [`resize_multiple`](#resize_multiple-1) | If the [HashMap](#hashmap) needs to be resized, what should the resizing multiple be                  |
-| `u_int32_t`                       | [`collision_count`](#collision_count)   | How many collisions have occured.                                                                     |
-| [`HashMapItem`](#hashmapitem) **  | [`entries`](#entries)                   | The [List](#list) entries in the [HashMap](#hashmap).                                                 |
-| [`HashFunction`](#hashfunction) * | [`hashFunction`](#hashfunction-1)       | The function this [HashMap](#hashmap) uses to Hash strings.                                           |
-| `bool`                            | [`force_lowercase`](#force_lowercase)   | Should only lowercase be considered, for example "THIS" and "this" are both hashed to the same value. |
-
----
-
-#### size
-
-```cpp
-u_int32_t size
-```
-
-The current size (number of entries) of the [HashMap](#hashmap).
-
----
-
-#### capacity
-
-```cpp
-u_int32_t capacity
-```
-
-How large the [HashMap](#hashmap) can get before it needs to be resized.
-
----
-
-#### resize_multiple
-
-```cpp
-u_int8_t resize_multiple
-```
-
-If the [HashMap](#hashmap) needs to be resized, what should the resizing multiple be
-
----
-
-#### collision_count
-
-```cpp
-u_int32_t collision_count
-```
-
-How many collisions have occured.
-
----
-
-#### entries
-
-```cpp
-HashMapItem ** entries
-```
-
-Type: [`HashMapItem`](#hashmapitem) **
-
-The [List](#list) entries in the [HashMap](#hashmap).
-
----
-
-#### hashFunction
-
-```cpp
-HashFunction * hashFunction
-```
-
-Type: [`HashFunction`](#hashfunction) *
-
-The function this [HashMap](#hashmap) uses to Hash strings.
-
----
-
-#### force_lowercase
-
-```cpp
-bool force_lowercase
-```
-
-Should only lowercase be considered, for example "THIS" and "this" are both hashed to the same value.
-
 ## LinkedList
 
 ```cpp
@@ -1870,7 +1537,7 @@ struct LinkedList
 | Return             | Name              | Description |
 | ------------------ | ----------------- | ----------- |
 | `LinkedListNode *` | [`head`](#head-1) |             |
-| `u_int32_t`        | [`size`](#size-3) |             |
+| `u_int32_t`        | [`size`](#size-2) |             |
 
 ---
 
@@ -1888,58 +1555,6 @@ LinkedListNode * head
 u_int32_t size
 ```
 
-## HashMapItem
-
-```cpp
-#include <standardloop/collections.h>
-```
-
-```cpp
-struct HashMapItem
-```
-
-The [HashMap](#hashmap)[Item](#item) struct. Contains the key, the value, and a next field for collisions.
-
-### Public Attributes
-
-| Return                 | Name              | Description                                                         |
-| ---------------------- | ----------------- | ------------------------------------------------------------------- |
-| `char *`               | [`key`](#key)     | The key for a hashed value.                                         |
-| [`Item`](#item) *      | [`item`](#item-1) | the item hashed to the key.                                         |
-| `struct hashMapItem *` | [`next`](#next)   | If a collision occurs, the next field - linked list for collisions. |
-
----
-
-#### key
-
-```cpp
-char * key
-```
-
-The key for a hashed value.
-
----
-
-#### item
-
-```cpp
-Item * item
-```
-
-Type: [`Item`](#item) *
-
-the item hashed to the key.
-
----
-
-#### next
-
-```cpp
-struct hashMapItem * next
-```
-
-If a collision occurs, the next field - linked list for collisions.
-
 ## ComplexHashMap
 
 ```cpp
@@ -1948,15 +1563,15 @@ struct ComplexHashMap
 
 ### Public Attributes
 
-| Return                  | Name                                    | Description                                                                                  |
-| ----------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `u_int32_t`             | [`size`](#size-4)                       | The current size (number of entries) of the [HashMap](#hashmap).                             |
-| `u_int32_t`             | [`capacity`](#capacity-2)               | How large the [HashMap](#hashmap) can get before it needs to be resized.                     |
-| `u_int8_t`              | [`resize_multiple`](#resize_multiple-2) | If the [HashMap](#hashmap) needs to be resized, what should the resizing multiple be         |
-| `u_int32_t`             | [`collision_count`](#collision_count-1) | How many collisions have occured.                                                            |
-| `ComplexHashMapItem **` | [`entries`](#entries-1)                 | The [List](#list) entries in the [HashMap](#hashmap).                                        |
-| `bool`                  | [`is_complex`](#is_complex)             | WIP only string keys                                                                         |
-| `ItemValueOperations *` | [`key_operations`](#key_operations)     | The function this [HashMap](#hashmap) uses to Hash strings, only used if is_complex is false |
+| Return                  | Name                                    | Description                                                                      |
+| ----------------------- | --------------------------------------- | -------------------------------------------------------------------------------- |
+| `u_int32_t`             | [`size`](#size-3)                       | The current size (number of entries) of the HashMap.                             |
+| `u_int32_t`             | [`capacity`](#capacity-1)               | How large the HashMap can get before it needs to be resized.                     |
+| `u_int8_t`              | [`resize_multiple`](#resize_multiple-1) | If the HashMap needs to be resized, what should the resizing multiple be         |
+| `u_int32_t`             | [`collision_count`](#collision_count)   | How many collisions have occured.                                                |
+| `ComplexHashMapItem **` | [`entries`](#entries)                   | The [List](#list) entries in the HashMap.                                        |
+| `bool`                  | [`is_complex`](#is_complex)             | WIP only string keys                                                             |
+| `ItemValueOperations *` | [`key_operations`](#key_operations)     | The function this HashMap uses to Hash strings, only used if is_complex is false |
 
 ---
 
@@ -1966,7 +1581,7 @@ struct ComplexHashMap
 u_int32_t size
 ```
 
-The current size (number of entries) of the [HashMap](#hashmap).
+The current size (number of entries) of the HashMap.
 
 ---
 
@@ -1976,7 +1591,7 @@ The current size (number of entries) of the [HashMap](#hashmap).
 u_int32_t capacity
 ```
 
-How large the [HashMap](#hashmap) can get before it needs to be resized.
+How large the HashMap can get before it needs to be resized.
 
 ---
 
@@ -1986,7 +1601,7 @@ How large the [HashMap](#hashmap) can get before it needs to be resized.
 u_int8_t resize_multiple
 ```
 
-If the [HashMap](#hashmap) needs to be resized, what should the resizing multiple be
+If the HashMap needs to be resized, what should the resizing multiple be
 
 ---
 
@@ -2006,7 +1621,7 @@ How many collisions have occured.
 ComplexHashMapItem ** entries
 ```
 
-The [List](#list) entries in the [HashMap](#hashmap).
+The [List](#list) entries in the HashMap.
 
 ---
 
@@ -2026,7 +1641,7 @@ WIP only string keys
 ItemValueOperations * key_operations
 ```
 
-The function this [HashMap](#hashmap) uses to Hash strings, only used if is_complex is false
+The function this HashMap uses to Hash strings, only used if is_complex is false
 
 ## LinkedListNode
 
@@ -2038,8 +1653,8 @@ struct LinkedListNode
 
 | Return                    | Name              | Description |
 | ------------------------- | ----------------- | ----------- |
-| `struct linkedListNode *` | [`next`](#next-1) |             |
-| [`Item`](#item) *         | [`item`](#item-2) |             |
+| `struct linkedListNode *` | [`next`](#next)   |             |
+| [`Item`](#item) *         | [`item`](#item-1) |             |
 
 ---
 
@@ -2069,9 +1684,9 @@ struct ComplexHashMapItem
 
 | Return                        | Name                | Description                                                         |
 | ----------------------------- | ------------------- | ------------------------------------------------------------------- |
-| [`Item`](#item) *             | [`key`](#key-1)     | The key for a hashed value.                                         |
+| [`Item`](#item) *             | [`key`](#key)       | The key for a hashed value.                                         |
 | [`Item`](#item) *             | [`value`](#value-1) | the item hashed to the key.                                         |
-| `struct complexHashMapItem *` | [`next`](#next-2)   | If a collision occurs, the next field - linked list for collisions. |
+| `struct complexHashMapItem *` | [`next`](#next-1)   | If a collision occurs, the next field - linked list for collisions. |
 
 ---
 
@@ -2121,7 +1736,7 @@ struct ItemValueOperations
 | [`ItemValuePrintFunction`](#itemvalueprintfunction) *       | [`printFunction`](#printfunction)             | A function to print the value.                |
 | [`ItemValueToStringFunction`](#itemvaluetostringfunction) * | [`toStringFunction`](#tostringfunction)       | A function to turn the value.                 |
 | `ItemValueReplicateFunction *`                              | [`duplicateFunction`](#duplicatefunction)     | A function deep replicate a value of an item. |
-| `ItemValueHashFunction *`                                   | [`hashFunction`](#hashfunction-2)             | A function to hash the structure              |
+| `ItemValueHashFunction *`                                   | [`hashFunction`](#hashfunction)               | A function to hash the structure              |
 | `ItemValueEquivalenceFunction *`                            | [`equivalenceFunction`](#equivalencefunction) | A function to check for equivalency           |
 
 ---

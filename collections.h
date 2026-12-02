@@ -337,155 +337,6 @@ extern void TestList();
 /// @endcond
 // ————————— LIST END —————————
 
-// ————————— HASHMAP START —————————
-/**
- * @brief A Function that takes key and a capacity and hashes the key to return
- * an index.
- */
-typedef u_int32_t(HashFunction)(char *, u_int32_t);
-
-/**
- * @brief The HashMap Item struct. Contains the key, the value, and a next field
- * for collisions
- */
-typedef struct hashMapItem
-{
-    /** The key for a hashed value. */
-    char *key;
-    /** the item hashed to the key. */
-    Item *item;
-    /** If a collision occurs, the next field - linked list for collisions. */
-    struct hashMapItem *next;
-} HashMapItem;
-
-/**
- * @brief Initializes as HashMapItem.
- * @param key The string key of HashMapItem.
- * @param item The corresponding value to the hashed key.
- * @return The Initialized HashMapItem.
- */
-extern HashMapItem *HashMapItemInit(char *key, Item *item);
-
-extern HashMapItem *HashMapItemDuplicate(HashMapItem *hashmap_item);
-
-/**
- * @brief Frees a HashMapItem, can optional deep free by freeing the Item as
- * well.
- * @param hashmap_item The HashMapItem to free.
- * @param deep If true, will free the Item in the HashMapItem.
- */
-extern void HashMapItemFree(HashMapItem *hashmap_item, bool deep);
-
-/**
- * @brief Prints a HashMapItem
- * @param hashmap_item The HashMapItem to print.
- */
-extern void HashMapItemPrint(HashMapItem *hashmap_item);
-
-/**
- * @brief The HashMap struct, contains a header for size, capacity, and resizing
- * multiple. Has a list of entries and a pointer to a hashing function.
- */
-typedef struct
-{
-    /** The current size (number of entries) of the HashMap. */
-    u_int32_t size;
-    /** How large the HashMap can get before it needs to be resized. */
-    u_int32_t capacity;
-    /** If the HashMap needs to be resized, what should the resizing multiple be
-     */
-    u_int8_t resize_multiple;
-    /** How many collisions have occured.
-     */
-    u_int32_t collision_count;
-    /** The List entries in the HashMap.
-     */
-    HashMapItem **entries;
-    /** The function this HashMap uses to Hash strings.
-     */
-    HashFunction *hashFunction;
-    /** Should only lowercase be considered, for example "THIS" and "this" are
-     * both hashed to the same value.
-     */
-    bool force_lowercase;
-} HashMap;
-
-/**
- * @brief Get a HashMapItem based on a key.
- * @param map The HashMap to look into.
- * @param key the key to use to look up the item.
- * @return The HashMapItem from the HashMap (if found).
- */
-extern HashMapItem *HashMapGet(HashMap *map, char *key);
-
-/**
- * @brief Initialize a fresh HashMap
- * @param initial_capacity The starting capacity of the HashMap.
- * @param resize_multiple What resizing multiple to use when the HashMap is at
- * capacity.
- * @param hashFunction A pointer to a function for hashing string to an index.
- * @param force_lowercase Do we want to force lowercase conversion for all keys.
- * @return The initialized HashMap.
- */
-extern HashMap *HashMapInit(u_int32_t initial_capacity,
-                            u_int8_t resize_multiple,
-                            HashFunction *hashFunction, bool force_lowercase);
-
-/**
- * @brief Initialize a fresh HashMap with sane defaults, see HashMapInit for
- * more customization.
- * @return The initialized HashMap.
- */
-extern HashMap *HashMapInitDefault(void);
-
-/**
- * @brief Frees a HashMap
- * @param map The HashMap that should be freed.
- */
-extern void HashMapFree(void *map);
-
-extern void HashMapPrint(void *map);
-
-extern char *HashMapToString(void *map);
-
-extern void *HashMapDuplicate(void *map);
-
-extern bool HashMapEquivalence(void *map1, void *map2);
-
-extern u_int32_t HashMapHash(void *map);
-
-/**
- * @brief Insert a HashMapItem into a HashMap
- * @param map The HashMap that should be inserted into.
- * @param entry The HashMapItem entry to be inserted into the HashMap.
- */
-extern void HashMapInsert(HashMap *map, HashMapItem *entry);
-
-/**
- * @brief Remove a HashMapItem from a HashMap
- * @param map The HashMap that will have a HashMapItem removed from.
- * @param key The key of the HashMapItem to be removed.
- */
-extern void HashMapRemove(HashMap *map, char *key);
-
-/**
- * @brief Get a value directly from a lookup instead of receiving HashMapItem
- * then unwrapping to Item, then unwarapping to value
- * @param map The HashMap to look into.
- * @param key The lookup key.
- * @return The direct void * value.
- */
-extern void *HashMapGetValueDirect(HashMap *map, char *key);
-
-extern ItemValueOperations ItemValueHashMapOperations;
-extern const char SL_COLLECTIONS_TYPE_HASHMAP;
-
-/// @cond INTERNAL
-extern void TestHashMap();
-extern void DEBUGTestDefaultHashFunction();
-/// @endcond
-// ————————— HASHMAP END —————————
-
 // ————————— STACK START —————————
 typedef struct
 {
@@ -608,11 +459,14 @@ extern void ComplexHashMapPrint(void *map);
 
 extern bool ComplexHashMapEquivalence(void *map1, void *map2);
 
-extern Item *ComplexHashMapGet(ComplexHashMap *map, Item *key);
+extern Item *HashMapComplexGet(ComplexHashMap *map, Item *key);
+extern Item *HashMapGet(ComplexHashMap *map, char *key);
 
-extern void ComplexHashMapInsert(ComplexHashMap *map, Item *key, Item *value);
+extern void HashMapComplexInsert(ComplexHashMap *map, Item *key, Item *value);
+extern void HashMapInsert(ComplexHashMap *map, char *key, Item *value);
 
-extern void ComplexHashMapRemove(ComplexHashMap *map, Item *key);
+extern void HashMapComplexRemove(ComplexHashMap *map, Item *key);
+extern void HashMapRemove(ComplexHashMap *map, char *key);
 
 extern void *ComplexHashMapDuplicate(void *map);
 

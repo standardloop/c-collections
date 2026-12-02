@@ -10,7 +10,6 @@ vars:
   SOURCE_FILES:
     - item.c
     - list.c
-    - hashmap.c
     - stack.c
     - queue.c
     - linkedlistnode.c
@@ -24,7 +23,6 @@ vars:
   TEST_SOURCE_FILES:
     - item.test.c
     - list.test.c
-    - hashmap.test.c
     - stack.test.c
     - queue.test.c
     - linkedlist.test.c
