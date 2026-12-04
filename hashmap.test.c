@@ -73,7 +73,34 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapRemove() {}
+[[maybe_unused]] static void testHashMapRemove()
+{
+    HashMap *map = HashMapInitDefault();
+    TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
+                   map != NULL);
+
+    HashMapInsert(map, "key",
+                  ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
+                           &ItemValueStringOperations));
+    TestCaseVerify(true,
+                   "Ensure after HashMapInsert the map size has increased",
+                   HashMapSize(map) == 1);
+
+    Item *item = HashMapGet(map, "key");
+    TestCaseVerify(true, "Ensure HashMapGet returns a non null Item",
+                   item != NULL);
+    TestCaseVerify(true, "Ensure the Item has the correct value",
+                   strcmp("value", ItemGetValue(item)) == 0);
+
+    HashMapRemove(map, "key");
+    TestCaseVerify(true,
+                   "Ensure after HashMapRemove the map size has decreased",
+                   HashMapSize(map) == 0);
+    TestCaseVerify(true, "Ensure HashMapGet returns NULL",
+                   HashMapGet(map, "key") == NULL);
+
+    HashMapFree(map);
+}
 
 [[maybe_unused]] static void testHashMapComplexInsert()
 {
