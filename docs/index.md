@@ -16,7 +16,6 @@
 | [`Stack`](#stack)                             |                                                                                                                          |
 | [`HashMap`](#hashmap)                         |                                                                                                                          |
 | [`LinkedList`](#linkedlist)                   |                                                                                                                          |
-| [`HashMapItem`](#hashmapitem)                 |                                                                                                                          |
 | [`LinkedListNode`](#linkedlistnode)           |                                                                                                                          |
 | [`ItemValueOperations`](#itemvalueoperations) |                                                                                                                          |
 
@@ -84,6 +83,14 @@ using ItemValueEquivalenceFunction = bool
 
 ```cpp
 using ItemValueHashFunction = u_int32_t
+```
+
+---
+
+### HashMapItem
+
+```cpp
+using HashMapItem = struct hashMapItem
 ```
 
 ## Functions
@@ -1667,54 +1674,6 @@ LinkedListNode * head
 u_int32_t size
 ```
 
-## HashMapItem
-
-```cpp
-struct HashMapItem
-```
-
-### Public Attributes
-
-| Return                 | Name                | Description                                                         |
-| ---------------------- | ------------------- | ------------------------------------------------------------------- |
-| [`Item`](#item) *      | [`key`](#key)       | The key for a hashed value.                                         |
-| [`Item`](#item) *      | [`value`](#value-1) | the item hashed to the key.                                         |
-| `struct hashMapItem *` | [`next`](#next)     | If a collision occurs, the next field - linked list for collisions. |
-
----
-
-#### key
-
-```cpp
-Item * key
-```
-
-Type: [`Item`](#item) *
-
-The key for a hashed value.
-
----
-
-#### value
-
-```cpp
-Item * value
-```
-
-Type: [`Item`](#item) *
-
-the item hashed to the key.
-
----
-
-#### next
-
-```cpp
-struct hashMapItem * next
-```
-
-If a collision occurs, the next field - linked list for collisions.
-
 ## LinkedListNode
 
 ```cpp
@@ -1725,7 +1684,7 @@ struct LinkedListNode
 
 | Return                    | Name              | Description |
 | ------------------------- | ----------------- | ----------- |
-| `struct linkedListNode *` | [`next`](#next-1) |             |
+| `struct linkedListNode *` | [`next`](#next)   |             |
 | [`Item`](#item) *         | [`item`](#item-1) |             |
 
 ---

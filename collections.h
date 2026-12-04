@@ -407,15 +407,7 @@ extern void TestLinkedList();
 // ————————— LINKEDLIST END —————————
 
 // ————————— HASHMAP START —————————
-typedef struct hashMapItem
-{
-    /** The key for a hashed value. */
-    Item *key;
-    /** the item hashed to the key. */
-    Item *value;
-    /** If a collision occurs, the next field - linked list for collisions. */
-    struct hashMapItem *next;
-} HashMapItem;
+typedef struct hashMapItem HashMapItem;
 
 typedef struct
 {

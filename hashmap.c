@@ -14,6 +14,16 @@
 
 #include "./collections.h"
 
+typedef struct hashMapItem
+{
+    /** The key for a hashed value. */
+    Item *key;
+    /** the item hashed to the key. */
+    Item *value;
+    /** If a collision occurs, the next field - linked list for collisions. */
+    struct hashMapItem *next;
+} HashMapItem;
+
 static HashMapItem *hashMapItemInit(Item *key, Item *item);
 static void hashMapItemFree(HashMapItem *hashmap_item, bool deep);
 static HashMapItem **hashMapEntriesInit(u_int32_t capacity);
@@ -29,7 +39,7 @@ static bool hashMapEntriesInsert(HashMapItem **, u_int32_t, HashMapItem *);
 
 static void hashMapResize(HashMap *map);
 
-extern HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key);
+static HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key);
 
 static void hashMapItemPrint(HashMapItem *hashmap_item);
 
@@ -478,7 +488,7 @@ extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value)
     }
 }
 
-extern HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key)
+static HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key)
 {
     if (map == NULL || key == NULL)
     {
