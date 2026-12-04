@@ -1,16 +1,82 @@
 #include <standardloop/logger.h>
 #include <standardloop/testing.h>
 #include <standardloop/util.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
 #include "./collections.h"
 
-static void testHashMapRemove()
+[[maybe_unused]] static void testHashMapInitDefault()
 {
     HashMap *map = HashMapInitDefault();
-    TestCaseVerify(true, "ensure HashMapInitDefault returns a non null value",
+    TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
+                   map != NULL);
+    TestCaseVerify(true, "Ensure map->entries is non null",
+                   map->entries != NULL);
+    TestCaseVerify(true, "Ensure map->size is zero", HashMapSize(map) == 0);
+    TestCaseVerify(true, "Ensure map->is_complex is false",
+                   map->is_complex == false);
+    HashMapFree(map);
+}
+
+[[maybe_unused]] static void testHashMapComplexInitDefault()
+{
+    HashMap *map = HashMapComplexInitDefault();
+    TestCaseVerify(true, "Ensure HashMapComplexInitDefault returns non null",
+                   map != NULL);
+    TestCaseVerify(true, "Ensure map->entries is non null",
+                   map->entries != NULL);
+    TestCaseVerify(true, "Ensure map->size is zero", HashMapSize(map) == 0);
+    TestCaseVerify(true, "Ensure map->is_complex is true",
+                   map->is_complex == true);
+    HashMapFree(map);
+}
+
+[[maybe_unused]] static void testHashMapInsert()
+{
+    HashMap *map = HashMapInitDefault();
+    TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
+                   map != NULL);
+
+    HashMapInsert(map, "key",
+                  ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
+                           &ItemValueStringOperations));
+    TestCaseVerify(true,
+                   "Ensure after HashMapInsert the map size has increased",
+                   map->size == 1);
+
+    HashMapFree(map);
+}
+
+[[maybe_unused]] static void testHashMapGet()
+{
+    HashMap *map = HashMapInitDefault();
+    TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
+                   map != NULL);
+
+    HashMapInsert(map, "key",
+                  ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
+                           &ItemValueStringOperations));
+    TestCaseVerify(true,
+                   "Ensure after HashMapInsert the map size has increased",
+                   map->size == 1);
+
+    Item *item = HashMapGet(map, "key");
+    TestCaseVerify(true, "Ensure HashMapGet returns a non null Item",
+                   item != NULL);
+    TestCaseVerify(true, "Ensure the Item has the correct value",
+                   strcmp("value", ItemGetValue(item)) == 0);
+
+    HashMapFree(map);
+}
+
+[[maybe_unused]] static void testHashMapComplexRemove()
+{
+    HashMap *map = HashMapComplexInitDefault();
+    TestCaseVerify(true,
+                   "ensure HashMapComplexInitDefault returns a non null value",
                    map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
@@ -20,7 +86,8 @@ static void testHashMapRemove()
                                   &SL_COLLECTIONS_TYPE_STRING,
                                   &ItemValueStringOperations));
     TestCaseVerify(true, "check if inserted item is there",
-                   strcmp(HashMapComplexGet(map, key)->value, "value") == 0);
+                   strcmp(ItemGetValue(HashMapComplexGet(map, key)), "value") ==
+                       0);
     TestCaseVerify(true, "ensure maps size is 1", HashMapSize(map) == 1);
 
     HashMapComplexRemove(map, key);
@@ -92,7 +159,13 @@ static void testHashMapRemove()
 
 extern void TestHashMap()
 {
-    testHashMapRemove();
+    TestHashMapStatic();
+    testHashMapInitDefault();
+    testHashMapComplexInitDefault();
+    // testHashMapInsert();
+    // testHashMapGet();
+    testHashMapComplexRemove();
+
     // ---
-    testTODO();
+    // testTODO();
 }

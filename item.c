@@ -104,3 +104,8 @@ extern bool ItemEquivalence(Item *item1, Item *item2)
     }
     return false;
 }
+
+extern void *ItemGetValue(Item *item)
+{
+    return item->value;
+}

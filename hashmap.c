@@ -1,4 +1,3 @@
-#include <_string.h>
 #include <assert.h>
 #include <errno.h>
 #include <stdbool.h>
@@ -174,7 +173,6 @@ static HashMapItem **hashMapEntriesInit(u_int32_t capacity)
     return entries;
 }
 
-// jump
 extern HashMap *HashMapInit(u_int32_t initial_capacity,
                             u_int8_t resize_multiple,
                             ItemValueHashFunction *hashFunction)
@@ -206,11 +204,10 @@ extern void HashMapInsert(HashMap *map, char *key, Item *value)
         // FIXME, errno here
         return;
     }
-    return HashMapComplexInsert(map,
-                                ItemInit(StringInit(key),
-                                         &SL_COLLECTIONS_TYPE_STRING,
-                                         map->key_operations),
-                                value);
+    Item *key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
+                              map->key_operations);
+    HashMapComplexInsert(map, key_item, value);
+    ItemFree(key_item);
 }
 
 // this function is a bit silly right now
@@ -467,15 +464,15 @@ extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value)
 
     // we will make a duplicate of the key
     Item *key_duplicate = ItemDuplicate(key);
-    u_int32_t index_duplicate = ItemHash(key_duplicate) % map->capacity;
-
-    assert(index == index_duplicate);
-
     if (key_duplicate == NULL)
     {
         Log(ERROR, "key_duplicate is NULL");
         return;
     }
+    u_int32_t index_duplicate = ItemHash(key_duplicate) % map->capacity;
+
+    assert(index == index_duplicate);
+
     bool collision = hashMapEntriesInsert(
         map->entries, index, hashMapItemInit(key_duplicate, value));
     if (collision)
@@ -851,3 +848,6 @@ ItemValueOperations ItemValueHashMapOperations = {
     .duplicateFunction = HashMapDuplicate,
     .equivalenceFunction = HashMapEquivalence,
     .hashFunction = HashMapHash};
+
+// testing for internal
+extern void TestHashMapStatic() {}

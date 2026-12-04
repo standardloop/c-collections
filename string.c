@@ -11,7 +11,7 @@
 
 extern char *StringInit(char *value)
 {
-    return strdup((char *)value);
+    return strdup(value);
 }
 
 extern void *StringDuplicate(void *original)

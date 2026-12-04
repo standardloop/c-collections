@@ -80,6 +80,8 @@ extern Item *ItemInit(void *value, const void *type_id,
 
 #define ITEM_TYPES_MATCH(item1, item2) ((item1)->type_id == (item2)->type_id)
 
+extern void *ItemGetValue(Item *item);
+
 /**
  * @brief Frees an Item
  * @param item The Item to free.
@@ -474,6 +476,7 @@ extern const char SL_COLLECTIONS_TYPE_HASHMAP;
 
 /// @cond INTERNAL
 extern void TestHashMap();
+extern void TestHashMapStatic();
 /// @endcond
 // ————————— HASHMAP END —————————
 

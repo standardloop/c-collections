@@ -118,6 +118,14 @@ The initialized [Item](#item)
 
 ---
 
+### ItemGetValue
+
+```cpp
+void * ItemGetValue(Item * item)
+```
+
+---
+
 ### ItemFree
 
 ```cpp
