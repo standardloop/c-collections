@@ -1,3 +1,4 @@
+#include <assert.h>
 #include <standardloop/logger.h>
 #include <standardloop/testing.h>
 #include <standardloop/util.h>
@@ -45,7 +46,7 @@
                            &ItemValueStringOperations));
     TestCaseVerify(true,
                    "Ensure after HashMapInsert the map size has increased",
-                   map->size == 1);
+                   HashMapSize(map) == 1);
 
     HashMapFree(map);
 }
@@ -69,6 +70,49 @@
     TestCaseVerify(true, "Ensure the Item has the correct value",
                    strcmp("value", ItemGetValue(item)) == 0);
 
+    HashMapFree(map);
+}
+
+[[maybe_unused]] static void testHashMapRemove() {}
+
+[[maybe_unused]] static void testHashMapComplexInsert()
+{
+    HashMap *map = HashMapComplexInitDefault();
+    TestCaseVerify(true,
+                   "ensure HashMapComplexInitDefault returns a non null value",
+                   map != NULL);
+
+    Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
+                         &ItemValueStringOperations);
+    HashMapComplexInsert(map, key,
+                         ItemInit(StringInit("value"),
+                                  &SL_COLLECTIONS_TYPE_STRING,
+                                  &ItemValueStringOperations));
+    TestCaseVerify(true, "ensure maps size is 1", HashMapSize(map) == 1);
+
+    ItemFree(key);
+    HashMapFree(map);
+}
+
+[[maybe_unused]] static void testHashMapComplexGet()
+{
+    HashMap *map = HashMapComplexInitDefault();
+    TestCaseVerify(true,
+                   "ensure HashMapComplexInitDefault returns a non null value",
+                   map != NULL);
+
+    Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
+                         &ItemValueStringOperations);
+    HashMapComplexInsert(map, key,
+                         ItemInit(StringInit("value"),
+                                  &SL_COLLECTIONS_TYPE_STRING,
+                                  &ItemValueStringOperations));
+    TestCaseVerify(true, "ensure maps size is 1", HashMapSize(map) == 1);
+    TestCaseVerify(true, "check if inserted item is there",
+                   strcmp(ItemGetValue(HashMapComplexGet(map, key)), "value") ==
+                       0);
+
+    ItemFree(key);
     HashMapFree(map);
 }
 
@@ -160,10 +204,17 @@
 extern void TestHashMap()
 {
     TestHashMapStatic();
+
+    // normal (string keys only)
     testHashMapInitDefault();
+    testHashMapInsert();
+    testHashMapGet();
+    testHashMapRemove();
+
+    // complex
     testHashMapComplexInitDefault();
-    // testHashMapInsert();
-    // testHashMapGet();
+    testHashMapComplexInsert();
+    testHashMapComplexGet();
     testHashMapComplexRemove();
 
     // ---

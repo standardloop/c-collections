@@ -42,22 +42,22 @@ static HashMapItem *hashMapGetHashMapItem(HashMap *map, Item *key);
 
 static void hashMapItemPrint(HashMapItem *hashmap_item);
 
-static u_int32_t defaultHashFunction(void *key);
+static u_int32_t defaultHashFunction(void *str);
 
 // Jenkins's one_at_a_time
-static u_int32_t defaultHashFunction(void *key)
+static u_int32_t defaultHashFunction(void *str)
 {
-    if (key == NULL)
+    if (str == NULL)
     {
         return 0;
     }
-    char *key_casted = (char *)key;
-    u_int32_t len = strlen(key_casted);
+    char *key = (char *)str;
+    u_int32_t len = strlen(key);
     u_int32_t hash = 0;
 
     for (u_int32_t i = 0; i < len; ++i)
     {
-        hash += key_casted[i];
+        hash += key[i];
         hash += (hash << 10);
         hash ^= (hash >> 6);
     }
@@ -178,15 +178,19 @@ extern HashMap *HashMapInit(u_int32_t initial_capacity,
                             ItemValueHashFunction *hashFunction)
 {
     HashMap *map = HashMapComplexInit(initial_capacity, resize_multiple);
-    ItemValueOperations ItemValueKeyStringOperations = {
-        .freeFunction = free,
-        .printFunction = StringPrint,
-        .toStringFunction = StringToString,
-        .duplicateFunction = StringDuplicate,
-        .equivalenceFunction = StringEquivalence,
-        .hashFunction = hashFunction};
 
-    map->key_operations = &ItemValueKeyStringOperations;
+    ItemValueOperations *key_operations = malloc(sizeof(ItemValueOperations));
+
+    key_operations->duplicateFunction = StringDuplicate;
+
+    key_operations->freeFunction = free;
+    key_operations->printFunction = StringPrint,
+    key_operations->toStringFunction = StringToString;
+    key_operations->duplicateFunction = StringDuplicate,
+    key_operations->equivalenceFunction = StringEquivalence;
+    key_operations->hashFunction = hashFunction;
+
+    map->key_operations = key_operations;
     map->is_complex = false;
     return map;
 }
@@ -202,6 +206,7 @@ extern void HashMapInsert(HashMap *map, char *key, Item *value)
     if (IsHashMapComplex(map))
     {
         // FIXME, errno here
+        Log(ERROR, "HashMapInsert only works with non complex hashmaps");
         return;
     }
     Item *key_item = ItemInit(StringInit(key), &SL_COLLECTIONS_TYPE_STRING,
@@ -271,6 +276,7 @@ extern HashMap *HashMapComplexInit(u_int32_t initial_capacity,
     map->collision_count = 0;
     map->capacity = initial_capacity;
     map->is_complex = true;
+    map->key_operations = NULL;
     map->entries = hashMapEntriesInit(initial_capacity);
 
     if (map->entries == NULL)
@@ -690,6 +696,10 @@ extern void HashMapFree(void *map)
         {
             hashMapFreeEntries(map_ptr->entries, map_ptr->capacity, true, true);
             map_ptr->entries = NULL;
+        }
+        if (map_ptr->key_operations != NULL)
+        {
+            free(map_ptr->key_operations);
         }
         free(map);
     }
