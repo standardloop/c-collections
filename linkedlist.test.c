@@ -12,7 +12,7 @@ static void basicTest()
 
     LinkedListAddToFront(list, ItemInit(StringInit("teststring1"),
                                         &SL_COLLECTIONS_TYPE_STRING,
-                                        &ItemValueStringOperations));
+                                        &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     TestCaseVerify(true, "After adding one item, ensure size is 1",
                    list->size == 1);
@@ -22,14 +22,14 @@ static void basicTest()
 
     LinkedListAddToFront(list, ItemInit(StringInit("teststring2"),
                                         &SL_COLLECTIONS_TYPE_STRING,
-                                        &ItemValueStringOperations));
+                                        &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     TestCaseVerify(true, "ensure another item added has the correct value",
                    strcmp(list->head->item->value, "teststring2") == 0);
 
     LinkedListAddToBack(list, ItemInit(StringInit("teststring3"),
                                        &SL_COLLECTIONS_TYPE_STRING,
-                                       &ItemValueStringOperations));
+                                       &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     // LinkedListPrint((LinkedList *)list);
     // head shouldn't change
@@ -54,13 +54,13 @@ static void toStringTest()
     LinkedList *list = LinkedListInit();
     LinkedListAddToFront(list, ItemInit(StringInit("teststring1"),
                                         &SL_COLLECTIONS_TYPE_STRING,
-                                        &ItemValueStringOperations));
+                                        &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     LinkedListAddToFront(list, ItemInit(StringInit("teststring2"),
                                         &SL_COLLECTIONS_TYPE_STRING,
-                                        &ItemValueStringOperations));
+                                        &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     LinkedListAddToFront(list, ItemInit(StringInit("teststring3"),
                                         &SL_COLLECTIONS_TYPE_STRING,
-                                        &ItemValueStringOperations));
+                                        &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     char *as_string = LinkedListToString((LinkedList *)list);
     TestCaseVerify(true, "ensure LinkedListToString doesn't return NULL",

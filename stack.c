@@ -165,7 +165,7 @@ extern void *StackDuplicate(void *s)
 
 const char SL_COLLECTIONS_TYPE_STACK = 0;
 
-ItemValueOperations ItemValueStackOperations = {
+ItemValueOperations ITEM_VALUE_STACK_DEFAULT_OPERATIONS = {
     .freeFunction = StackFree,
     .printFunction = StackPrint,
     .toStringFunction = StackToString,

@@ -88,7 +88,7 @@ extern bool BoolEquivalence(void *b1, void *b2)
     return *(bool *)b1 == *(bool *)b2;
 }
 
-ItemValueOperations ItemValueBoolOperations = {
+ItemValueOperations ITEM_VALUE_BOOL_DEFAULT_OPERATIONS = {
     .freeFunction = free,
     .printFunction = BoolPrint,
     .toStringFunction = BoolToString,

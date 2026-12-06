@@ -70,7 +70,7 @@ extern u_int32_t StringHash(void *str)
 
 const char SL_COLLECTIONS_TYPE_STRING = 0;
 
-ItemValueOperations ItemValueStringOperations = {
+ItemValueOperations ITEM_VALUE_STRING_DEFAULT_OPERATIONS = {
     .freeFunction = free,
     .printFunction = StringPrint,
     .toStringFunction = StringToString,

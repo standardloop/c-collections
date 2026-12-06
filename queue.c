@@ -168,7 +168,7 @@ extern void *QueueDuplicate(void *q)
 
 const char SL_COLLECTIONS_TYPE_QUEUE = 0;
 
-ItemValueOperations ItemValueQueueOperations = {
+ItemValueOperations ITEM_VALUE_QUEUE_DEFAULT_OPERATIONS = {
     .freeFunction = QueueFree,
     .printFunction = QueuePrint,
     .toStringFunction = QueueToString,

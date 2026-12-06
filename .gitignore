@@ -63,3 +63,4 @@ dependencies
 test.py
 notes.txt
 hold.c
+compile_commands.json

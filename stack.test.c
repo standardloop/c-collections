@@ -18,7 +18,7 @@ static void testStackSimple()
 
     // ---
     StackPush(s, ItemInit(StringInit("test"), &SL_COLLECTIONS_TYPE_STRING,
-                          &ItemValueStringOperations));
+                          &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true, "ensure the stack size is correct after pushing",
                    StackSize(s) == 1);
 

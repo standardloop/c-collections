@@ -717,6 +717,14 @@ The [Item](#item) from the [List](#list).
 
 ---
 
+### ListSize
+
+```cpp
+u_int32_t ListSize(List * list)
+```
+
+---
+
 ### ListPrintInfo
 
 ```cpp
@@ -1199,10 +1207,10 @@ const char SL_COLLECTIONS_TYPE_NULL
 
 ---
 
-### ItemValueIntOperations
+### ITEM_VALUE_INT_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueIntOperations
+ItemValueOperations ITEM_VALUE_INT_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1215,10 +1223,10 @@ const char SL_COLLECTIONS_TYPE_INT
 
 ---
 
-### ItemValueStringOperations
+### ITEM_VALUE_STRING_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueStringOperations
+ItemValueOperations ITEM_VALUE_STRING_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1231,10 +1239,10 @@ const char SL_COLLECTIONS_TYPE_STRING
 
 ---
 
-### ItemValueDoubleOperations
+### ITEM_VALUE_DOUBLE_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueDoubleOperations
+ItemValueOperations ITEM_VALUE_DOUBLE_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1247,10 +1255,10 @@ const char SL_COLLECTIONS_TYPE_DOUBLE
 
 ---
 
-### ItemValueBoolOperations
+### ITEM_VALUE_BOOL_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueBoolOperations
+ItemValueOperations ITEM_VALUE_BOOL_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1263,18 +1271,18 @@ const char SL_COLLECTIONS_TYPE_BOOL
 
 ---
 
-### ItemValueNullOperations
+### ITEM_VALUE_NULL_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueNullOperations
+ItemValueOperations ITEM_VALUE_NULL_DEFAULT_OPERATIONS
 ```
 
 ---
 
-### ItemValueListOperations
+### ITEM_VALUE_LIST_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueListOperations
+ItemValueOperations ITEM_VALUE_LIST_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1287,10 +1295,10 @@ const char SL_COLLECTIONS_TYPE_LIST
 
 ---
 
-### ItemValueStackOperations
+### ITEM_VALUE_STACK_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueStackOperations
+ItemValueOperations ITEM_VALUE_STACK_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1303,10 +1311,10 @@ const char SL_COLLECTIONS_TYPE_STACK
 
 ---
 
-### ItemValueLinkedListOperations
+### ITEM_VALUE_LINKED_LIST_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueLinkedListOperations
+ItemValueOperations ITEM_VALUE_LINKED_LIST_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1319,10 +1327,10 @@ const char SL_COLLECTIONS_TYPE_LINKED_LIST
 
 ---
 
-### ItemValueHashMapOperations
+### ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueHashMapOperations
+ItemValueOperations ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS
 ```
 
 ---
@@ -1335,10 +1343,10 @@ const char SL_COLLECTIONS_TYPE_HASHMAP
 
 ---
 
-### ItemValueQueueOperations
+### ITEM_VALUE_QUEUE_DEFAULT_OPERATIONS
 
 ```cpp
-ItemValueOperations ItemValueQueueOperations
+ItemValueOperations ITEM_VALUE_QUEUE_DEFAULT_OPERATIONS
 ```
 
 ---

@@ -13,8 +13,17 @@
 
 static inline bool isListFull(List *);
 static inline bool isListEmpty(List *);
-static void ListFreeItems(Item **, u_int32_t, bool);
+static void listFreeItems(Item **, u_int32_t, bool);
 static void listResize(List *);
+
+extern u_int32_t ListSize(List *list)
+{
+    if (list == NULL)
+    {
+        return 0;
+    }
+    return list->size;
+}
 
 extern List *ListInitDefault(void)
 {
@@ -91,9 +100,9 @@ static void listResize(List *list)
 {
     if (list != NULL)
     {
-        Item **newList =
+        Item **new_list =
             malloc(sizeof(Item *) * list->capacity * list->resize_multiple);
-        if (newList == NULL)
+        if (new_list == NULL)
         {
             // printf("Couldn't resize list, not enough memory!\n");
             errno = ENOMEM;
@@ -102,10 +111,10 @@ static void listResize(List *list)
 
         for (u_int32_t i = 0; i < list->size; i++)
         {
-            newList[i] = list->items[i];
+            new_list[i] = list->items[i];
         }
-        ListFreeItems(list->items, list->size, false);
-        list->items = newList;
+        listFreeItems(list->items, list->size, false);
+        list->items = new_list;
         list->capacity *= list->resize_multiple;
     }
 }
@@ -120,7 +129,7 @@ static inline bool isListEmpty(List *list)
     return list->size == 0;
 }
 
-static void ListFreeItems(Item **list, u_int32_t size, bool deep)
+static void listFreeItems(Item **list, u_int32_t size, bool deep)
 {
     if (list != NULL)
     {
@@ -141,7 +150,7 @@ extern void ListFree(void *list)
     {
         if (((List *)list)->items != NULL)
         {
-            ListFreeItems(((List *)list)->items, ((List *)list)->size, true);
+            listFreeItems(((List *)list)->items, ((List *)list)->size, true);
         }
         free(list);
     }
@@ -394,7 +403,7 @@ extern u_int32_t ListHash(void *list)
 }
 
 const char SL_COLLECTIONS_TYPE_LIST = 0;
-ItemValueOperations ItemValueListOperations = {
+ItemValueOperations ITEM_VALUE_LIST_DEFAULT_OPERATIONS = {
     .freeFunction = ListFree,
     .printFunction = ListPrint,
     .toStringFunction = ListToString,

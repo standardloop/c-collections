@@ -14,11 +14,11 @@
     //     HashMapInsert(map, HashMapItemInit(StringInit("key"),
     //                                        ItemInit(StringInit("value"),
     //                                                 &SL_COLLECTIONS_TYPE_STRING,
-    //                                                 &ItemValueStringOperations)));
+    //                                                 &ITEM_VALUE_STRING_DEFAULT_OPERATIONS)));
     //
     //     List *list = ListInitDefault();
     //     ListAddFirst(list, ItemInit(map, &SL_COLLECTIONS_TYPE_HASHMAP,
-    //                                 &ItemValueHashMapOperations));
+    //                                 &ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS));
     //
     //     char *test_string = ListToString(list);
     //     TestCaseVerify(true, "check a complex structure to string",

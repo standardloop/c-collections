@@ -13,7 +13,7 @@ static void testListInList()
     List *list_outer = ListInitDefault();
     TestCaseVerify(true, "", list_outer != NULL);
     ListAddFirst(list_outer, ItemInit(list_inner, &SL_COLLECTIONS_TYPE_STRING,
-                                      &ItemValueListOperations));
+                                      &ITEM_VALUE_LIST_DEFAULT_OPERATIONS));
     ListFree(list_outer);
 }
 
@@ -25,7 +25,7 @@ static void testListPop()
     char *test_string_1 = StringInit("teststring1");
     TestCaseVerify(true, "", test_string_1 != NULL);
     Item *list_item_1 = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,
-                                 &ItemValueStringOperations);
+                                 &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     TestCaseVerify(true, "", list_item_1 != NULL);
 
     ListAddFirst(list, list_item_1);
@@ -53,7 +53,7 @@ static void testListToStringListWithinListSimple()
     List *list_outer = ListInitDefault();
     TestCaseVerify(true, "", list_outer != NULL);
     ListAddFirst(list_outer, ItemInit(list_inner, &SL_COLLECTIONS_TYPE_STRING,
-                                      &ItemValueListOperations));
+                                      &ITEM_VALUE_LIST_DEFAULT_OPERATIONS));
     TestCaseVerify(true, "", list_outer->size == 1);
     // ListPrint(list_holder);
     char *list_outer_as_string = ListToString(list_outer);
@@ -73,17 +73,17 @@ static void testListToStringListWithinList()
     TestCaseVerify(true, "", list_1 != NULL);
     ListAddFirst(list_1, ItemInit(StringInit("teststring1"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list_1, ItemInit(StringInit("teststring2"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list_1, ItemInit(StringInit("teststring3"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     List *list_holder = ListInitDefault();
     TestCaseVerify(true, "", list_holder != NULL);
     ListAddFirst(list_holder, ItemInit(list_1, &SL_COLLECTIONS_TYPE_STRING,
-                                       &ItemValueListOperations));
+                                       &ITEM_VALUE_LIST_DEFAULT_OPERATIONS));
 
     char *nested = ListToString(list_holder);
 
@@ -98,13 +98,13 @@ static void testListToString()
 
     ListAddFirst(list_1, ItemInit(StringInit("teststring1"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list_1, ItemInit(StringInit("teststring2"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list_1, ItemInit(StringInit("teststring3"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     char *list_as_string = ListToString(list_1);
     ListFree(list_1);
@@ -121,13 +121,13 @@ static void testListDuplicate()
 
     ListAddFirst(list_1, ItemInit(StringInit("teststring1"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list_1, ItemInit(StringInit("teststring2"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list_1, ItemInit(StringInit("teststring3"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     List *dupe = ListDuplicate(list_1);
     TestCaseVerify(true, "", dupe != NULL);

@@ -45,7 +45,7 @@ extern void *NullInit()
     return NULL;
 }
 
-ItemValueOperations ItemValueNullOperations = {
+ItemValueOperations ITEM_VALUE_NULL_DEFAULT_OPERATIONS = {
     .freeFunction = NULL,
     .printFunction = NullPrint,
     .toStringFunction = NullToString,

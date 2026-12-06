@@ -82,7 +82,7 @@ extern bool DoubleEquivalence(void *d1, void *d2)
     return *(double *)d1 == *(double *)d2;
 }
 
-ItemValueOperations ItemValueDoubleOperations = {
+ItemValueOperations ITEM_VALUE_DOUBLE_DEFAULT_OPERATIONS = {
     .freeFunction = free,
     .printFunction = DoublePrint,
     .toStringFunction = DoubleToString,

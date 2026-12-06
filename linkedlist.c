@@ -308,7 +308,7 @@ extern bool LinkedListEquivalence(void *list1, void *list2)
 
 const char SL_COLLECTIONS_TYPE_LINKED_LIST = 0;
 
-ItemValueOperations ItemValueLinkedListOperations = {
+ItemValueOperations ITEM_VALUE_LINKED_LIST_DEFAULT_OPERATIONS = {
     .freeFunction = LinkedListFree,
     .printFunction = LinkedListPrint,
     .toStringFunction = LinkedListToString,

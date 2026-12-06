@@ -16,7 +16,7 @@ static void testDuplicate()
     TestCaseVerify(true, "ensure test string is not NULL",
                    test_string_1 != NULL);
     Item *item = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,
-                          &ItemValueStringOperations);
+                          &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     TestCaseVerify(true, "ensure ItemInit returns a non NULL pointer",
                    item != NULL);
 
@@ -38,7 +38,7 @@ static void testToStringSimple()
                    test_string_1 != NULL);
 
     Item *item_1 = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,
-                            &ItemValueStringOperations);
+                            &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     TestCaseVerify(true, "Ensure ItemInit returns a non NULL value",
                    item_1 != NULL);
 
@@ -54,7 +54,7 @@ static void testToStringSimple()
 static void testItemWithNullType()
 {
     Item *item_with_null_type = ItemInit(NullInit(), &SL_COLLECTIONS_TYPE_NULL,
-                                         &ItemValueNullOperations);
+                                         &ITEM_VALUE_NULL_DEFAULT_OPERATIONS);
     TestCaseVerify(true,
                    "ensure an Item with a NULL value can still be initiated",
                    item_with_null_type != NULL);
@@ -68,7 +68,7 @@ extern void TestItem()
     TestCaseVerify(true, "Ensure test string is not NULL",
                    test_string_1 != NULL);
     Item *item_1 = ItemInit(test_string_1, &SL_COLLECTIONS_TYPE_STRING,
-                            &ItemValueStringOperations);
+                            &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     TestCaseVerify(true, "Ensure ItemInit doesn't return NULL", item_1 != NULL);
     TestCaseVerify(true, "Ensure item value matches the test string",
                    item_1 != NULL && strcmp(test_string_1, item_1->value) == 0);
@@ -77,8 +77,8 @@ extern void TestItem()
     int *test_int_1 = malloc(sizeof(int));
     *test_int_1 = 42;
     TestCaseVerify(true, "Ensure test int is not NULL", test_int_1 != NULL);
-    Item *item_2 =
-        ItemInit(test_int_1, &SL_COLLECTIONS_TYPE_INT, &ItemValueIntOperations);
+    Item *item_2 = ItemInit(test_int_1, &SL_COLLECTIONS_TYPE_INT,
+                            &ITEM_VALUE_INT_DEFAULT_OPERATIONS);
     TestCaseVerify(true, "Ensure ItemInit returns non NULL", item_2 != NULL);
     TestCaseVerify(true, "Ensure item value matches the expected int value",
                    item_2 != NULL && 42 == *((int *)item_2->value));

@@ -851,7 +851,7 @@ extern void HashMapComplexRemove(HashMap *map, Item *key)
 
 const char SL_COLLECTIONS_TYPE_HASHMAP = 0;
 
-ItemValueOperations ItemValueHashMapOperations = {
+ItemValueOperations ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS = {
     .freeFunction = HashMapFree,
     .printFunction = HashMapPrint,
     .toStringFunction = HashMapToString,

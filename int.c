@@ -74,10 +74,10 @@ extern bool IntEquivalence(void *int1, void *int2)
     return *(int *)int1 == *(int *)int2;
 }
 
-ItemValueOperations ItemValueIntOperations = {.freeFunction = free,
-                                              .printFunction = IntPrint,
-                                              .toStringFunction = IntToString,
-                                              .duplicateFunction = IntDuplicate,
-                                              .equivalenceFunction =
-                                                  IntEquivalence,
-                                              .hashFunction = IntHash};
+ItemValueOperations ITEM_VALUE_INT_DEFAULT_OPERATIONS = {
+    .freeFunction = free,
+    .printFunction = IntPrint,
+    .toStringFunction = IntToString,
+    .duplicateFunction = IntDuplicate,
+    .equivalenceFunction = IntEquivalence,
+    .hashFunction = IntHash};

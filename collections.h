@@ -114,7 +114,7 @@ extern void TestItem();
 // ————————— ITEM END —————————
 
 // ————————— INT START —————————
-extern ItemValueOperations ItemValueIntOperations;
+extern ItemValueOperations ITEM_VALUE_INT_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_INT;
 
 extern void IntPrint(void *value);
@@ -131,7 +131,7 @@ extern void TestInt();
 // ————————— INT END —————————
 
 // ————————— STRING START —————————
-extern ItemValueOperations ItemValueStringOperations;
+extern ItemValueOperations ITEM_VALUE_STRING_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_STRING;
 
 extern void StringPrint(void *value);
@@ -147,7 +147,7 @@ extern void TestString();
 // ————————— STRING END —————————
 
 // ————————— DOUBLE START —————————
-extern ItemValueOperations ItemValueDoubleOperations;
+extern ItemValueOperations ITEM_VALUE_DOUBLE_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_DOUBLE;
 
 extern void DoublePrint(void *value);
@@ -163,7 +163,7 @@ extern void TestDouble();
 // ————————— DOUBLE END —————————
 
 // ————————— BOOL START —————————
-extern ItemValueOperations ItemValueBoolOperations;
+extern ItemValueOperations ITEM_VALUE_BOOL_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_BOOL;
 
 extern void BoolPrint(void *value);
@@ -179,7 +179,7 @@ extern void TestBool();
 // ————————— BOOL END —————————
 
 // ————————— NULL START —————————
-extern ItemValueOperations ItemValueNullOperations;
+extern ItemValueOperations ITEM_VALUE_NULL_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_NULL;
 
 extern void NullPrint(void *value);
@@ -243,14 +243,6 @@ extern u_int32_t ListHash(void *list);
  * @return The initialized List.
  */
 extern List *ListInitDefault(void);
-// /**
-//  * @brief Fully clones and replicates a list
-//  * @param The List to clone.
-//  * @return The cloned list.
-//  */
-// extern List *ListReplicate(List *);
-
-// extern char *ListToString(List *);
 
 /**
  * @brief Add an Item to the front of the List.
@@ -325,13 +317,15 @@ extern Item *ListPopAtIndex(List *list, u_int32_t index);
  */
 extern Item *ListPopFirst(List *list);
 
+extern u_int32_t ListSize(List *list);
+
 /**
  * @brief Print info of the List (current size, etc...).
  * @param list The List to print info of.
  */
 extern void ListPrintInfo(List *list);
 
-extern ItemValueOperations ItemValueListOperations;
+extern ItemValueOperations ITEM_VALUE_LIST_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_LIST;
 
 /// @cond INTERNAL
@@ -359,7 +353,7 @@ u_int32_t StackHash(void *s);
 bool StackEquivalence(void *s1, void *s2);
 extern void *StackDuplicate(void *s);
 
-extern ItemValueOperations ItemValueStackOperations;
+extern ItemValueOperations ITEM_VALUE_STACK_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_STACK;
 
 /// @cond INTERNAL
@@ -400,7 +394,7 @@ extern void LinkedListDeleteBack(LinkedList *list);
 extern void LinkedListDeleteFront(LinkedList *list);
 extern bool LinkedListEquivalence(void *list1, void *list2);
 
-extern ItemValueOperations ItemValueLinkedListOperations;
+extern ItemValueOperations ITEM_VALUE_LINKED_LIST_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_LINKED_LIST;
 
 /// @cond INTERNAL
@@ -433,7 +427,6 @@ typedef struct
      * is false
      */
     ItemValueOperations *key_operations;
-
 } HashMap;
 
 extern bool IsHashMapComplex(HashMap *map);
@@ -471,7 +464,7 @@ extern void HashMapRemove(HashMap *map, char *key);
 
 extern void *HashMapDuplicate(void *map);
 
-extern ItemValueOperations ItemValueHashMapOperations;
+extern ItemValueOperations ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_HASHMAP;
 
 /// @cond INTERNAL
@@ -500,7 +493,7 @@ u_int32_t QueueHash(void *q);
 bool QueueEquivalence(void *q1, void *q2);
 extern void *QueueDuplicate(void *q);
 
-extern ItemValueOperations ItemValueQueueOperations;
+extern ItemValueOperations ITEM_VALUE_QUEUE_DEFAULT_OPERATIONS;
 extern const char SL_COLLECTIONS_TYPE_QUEUE;
 
 /// @cond INTERNAL

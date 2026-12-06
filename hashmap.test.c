@@ -43,7 +43,7 @@
 
     HashMapInsert(map, "key",
                   ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
-                           &ItemValueStringOperations));
+                           &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true,
                    "Ensure after HashMapInsert the map size has increased",
                    HashMapSize(map) == 1);
@@ -59,7 +59,7 @@
 
     HashMapInsert(map, "key",
                   ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
-                           &ItemValueStringOperations));
+                           &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true,
                    "Ensure after HashMapInsert the map size has increased",
                    map->size == 1);
@@ -81,7 +81,7 @@
 
     HashMapInsert(map, "key",
                   ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
-                           &ItemValueStringOperations));
+                           &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true,
                    "Ensure after HashMapInsert the map size has increased",
                    HashMapSize(map) == 1);
@@ -110,11 +110,11 @@
                    map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
-                         &ItemValueStringOperations);
+                         &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     HashMapComplexInsert(map, key,
                          ItemInit(StringInit("value"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true, "ensure maps size is 1", HashMapSize(map) == 1);
 
     ItemFree(key);
@@ -129,11 +129,11 @@
                    map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
-                         &ItemValueStringOperations);
+                         &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     HashMapComplexInsert(map, key,
                          ItemInit(StringInit("value"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true, "ensure maps size is 1", HashMapSize(map) == 1);
     TestCaseVerify(true, "check if inserted item is there",
                    strcmp(ItemGetValue(HashMapComplexGet(map, key)), "value") ==
@@ -151,11 +151,11 @@
                    map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
-                         &ItemValueStringOperations);
+                         &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     HashMapComplexInsert(map, key,
                          ItemInit(StringInit("value"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true, "check if inserted item is there",
                    strcmp(ItemGetValue(HashMapComplexGet(map, key)), "value") ==
                        0);
@@ -176,11 +176,11 @@
     TestCaseVerify(true, "", map != NULL);
 
     Item *key = ItemInit(StringInit("key"), &SL_COLLECTIONS_TYPE_STRING,
-                         &ItemValueStringOperations);
+                         &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
     HashMapComplexInsert(map, key,
                          ItemInit(StringInit("value"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     TestCaseVerify(true, "check if inserted item is there",
                    strcmp(HashMapComplexGet(map, key)->value, "value") == 0);
 
@@ -189,17 +189,17 @@
     List *list = ListInitDefault();
     ListAddFirst(list,
                  ItemInit(StringInit("listvalue1"), &SL_COLLECTIONS_TYPE_STRING,
-                          &ItemValueStringOperations));
+                          &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
     ListAddFirst(list,
                  ItemInit(StringInit("listvalue2"), &SL_COLLECTIONS_TYPE_STRING,
-                          &ItemValueStringOperations));
+                          &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
-    Item *list_key =
-        ItemInit(list, &SL_COLLECTIONS_TYPE_LIST, &ItemValueListOperations);
+    Item *list_key = ItemInit(list, &SL_COLLECTIONS_TYPE_LIST,
+                              &ITEM_VALUE_LIST_DEFAULT_OPERATIONS);
     HashMapComplexInsert(map, list_key,
                          ItemInit(StringInit("value_where_list_is_key"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     TestCaseVerify(true, "check if inserted item is there with list key",
                    strcmp(HashMapComplexGet(map, list_key)->value,
@@ -210,17 +210,17 @@
     HashMapComplexInsert(
         map_will_be_key,
         ItemInit(StringInit("key_here"), &SL_COLLECTIONS_TYPE_STRING,
-                 &ItemValueStringOperations),
+                 &ITEM_VALUE_STRING_DEFAULT_OPERATIONS),
         ItemInit(StringInit("value_key"), &SL_COLLECTIONS_TYPE_STRING,
-                 &ItemValueStringOperations));
+                 &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     Item *map_key = ItemInit(map_will_be_key, &SL_COLLECTIONS_TYPE_HASHMAP,
-                             &ItemValueHashMapOperations);
+                             &ITEM_VALUE_HASHMAP_DEFAULT_OPERATIONS);
 
     HashMapComplexInsert(map, map_key,
                          ItemInit(StringInit("value_where_key_is_cmap"),
                                   &SL_COLLECTIONS_TYPE_STRING,
-                                  &ItemValueStringOperations));
+                                  &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
 
     HashMapPrint(map);
     printf("\n");
