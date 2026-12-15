@@ -78,6 +78,8 @@ typedef struct
 extern Item *ItemInit(void *value, const void *type_id,
                       ItemValueOperations *value_ops);
 
+extern Item *ItemStringInit(char *string);
+
 #define ITEM_TYPES_MATCH(item1, item2) ((item1)->type_id == (item2)->type_id)
 
 extern void *ItemGetValue(Item *item);

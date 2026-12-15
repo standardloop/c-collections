@@ -109,3 +109,9 @@ extern void *ItemGetValue(Item *item)
 {
     return item->value;
 }
+
+extern Item *ItemStringInit(char *string)
+{
+    return ItemInit(string, &SL_COLLECTIONS_TYPE_STRING,
+                    &ITEM_VALUE_STRING_DEFAULT_OPERATIONS);
+}

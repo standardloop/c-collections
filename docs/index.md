@@ -118,6 +118,14 @@ The initialized [Item](#item)
 
 ---
 
+### ItemStringInit
+
+```cpp
+Item * ItemStringInit(char * string)
+```
+
+---
+
 ### ItemGetValue
 
 ```cpp
