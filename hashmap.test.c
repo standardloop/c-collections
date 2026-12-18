@@ -5,12 +5,18 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/_types/_u_int8_t.h>
 #include <unistd.h>
 
 #include "./collections.h"
 
+#define QUICK_INSERT(key, val)                                           \
+    HashMapInsert(map, key,                                              \
+                  ItemInit(StringInit(val), &SL_COLLECTIONS_TYPE_STRING, \
+                           &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
+
 #define ASSERT_VALUE(key, expected_val)                               \
-    TestCaseVerify(true, "ensure value for " key " is correct",       \
+    TestCaseVerify(true, "ensure value for a key is correct",         \
                    map != NULL && strcmp(HashMapGet(map, key)->value, \
                                          expected_val) == 0);
 
@@ -246,20 +252,42 @@ static u_int32_t collisionHashFunction(void *str)
 
 static void testCollisionsHashMap()
 {
-    HashMap *map = HashMapInit(10, 2, collisionHashFunction);
+    HashMap *map = HashMapInit(1, 2, collisionHashFunction);
     TestCaseVerify(true, "Ensure HashMapInit returns non null", map != NULL);
 
-    HashMapInsert(map, "key",
-                  ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
-                           &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
-    TestCaseVerify(true,
-                   "Ensure after HashMapInsert the map size has increased",
-                   map->size == 1);
+    TestCaseVerify(
+        true, "ensure collision hash function always returns 0",
+        collisionHashFunction("key0") == 0 &&
+            collisionHashFunction("key1") == 0 &&
+            collisionHashFunction("asdasdfasd") == 0 &&
+            collisionHashFunction("YWZ0ZXJiZW5lYXRodG9jaGFyYWN0ZXJsYXlhbG1vc3Rm"
+                                  "ZWVsYXR0ZW1wdHByZXNlbnQ") == 0);
 
-    Item *item = HashMapGet(map, "key");
-    TestCaseVerify(true, "Ensure HashMapGet returns a non null Item",
-                   item != NULL);
-    ASSERT_VALUE("key", "value");
+    //  for (u_int16_t i = 0; i < 65535; i++) passed, but takes a while hehe
+    for (u_int8_t i = 0; i < 255; i++)
+    {
+        int len = snprintf(NULL, 0, "key%d", i);
+        char *key = malloc(len + 1);
+        if (key == NULL)
+        {
+            exit(1);
+        }
+        snprintf(key, len + 1, "key%d", i);
+
+        int len_val = snprintf(NULL, 0, "value%d", i);
+        char *value = malloc(len_val + 1);
+        if (value == NULL)
+        {
+            exit(1);
+        }
+        snprintf(value, len + 1, "value%d", i);
+
+        QUICK_INSERT(key, value);
+        ASSERT_VALUE(key, value);
+
+        free(key);
+        free(value);
+    }
 
     HashMapFree(map);
 }
