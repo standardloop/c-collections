@@ -9,7 +9,12 @@
 
 #include "./collections.h"
 
-[[maybe_unused]] static void testHashMapInitDefault()
+#define ASSERT_VALUE(key, expected_val)                               \
+    TestCaseVerify(true, "ensure value for " key " is correct",       \
+                   map != NULL && strcmp(HashMapGet(map, key)->value, \
+                                         expected_val) == 0);
+
+static void testHashMapInitDefault()
 {
     HashMap *map = HashMapInitDefault();
     TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
@@ -22,7 +27,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapComplexInitDefault()
+static void testHashMapComplexInitDefault()
 {
     HashMap *map = HashMapComplexInitDefault();
     TestCaseVerify(true, "Ensure HashMapComplexInitDefault returns non null",
@@ -35,7 +40,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapInsert()
+static void testHashMapInsert()
 {
     HashMap *map = HashMapInitDefault();
     TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
@@ -51,7 +56,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapGet()
+static void testHashMapGet()
 {
     HashMap *map = HashMapInitDefault();
     TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
@@ -73,7 +78,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapRemove()
+static void testHashMapRemove()
 {
     HashMap *map = HashMapInitDefault();
     TestCaseVerify(true, "Ensure HashMapInitDefault returns non null",
@@ -102,7 +107,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapComplexInsert()
+static void testHashMapComplexInsert()
 {
     HashMap *map = HashMapComplexInitDefault();
     TestCaseVerify(true,
@@ -121,7 +126,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapComplexGet()
+static void testHashMapComplexGet()
 {
     HashMap *map = HashMapComplexInitDefault();
     TestCaseVerify(true,
@@ -143,7 +148,7 @@
     HashMapFree(map);
 }
 
-[[maybe_unused]] static void testHashMapComplexRemove()
+static void testHashMapComplexRemove()
 {
     HashMap *map = HashMapComplexInitDefault();
     TestCaseVerify(true,
@@ -228,6 +233,37 @@
     HashMapFree(map);
 }
 
+static u_int32_t collisionHashFunction(void *str);
+
+static u_int32_t collisionHashFunction(void *str)
+{
+    if (str == NULL)
+    {
+        return 0;
+    }
+    return 0;
+}
+
+static void testCollisionsHashMap()
+{
+    HashMap *map = HashMapInit(10, 2, collisionHashFunction);
+    TestCaseVerify(true, "Ensure HashMapInit returns non null", map != NULL);
+
+    HashMapInsert(map, "key",
+                  ItemInit(StringInit("value"), &SL_COLLECTIONS_TYPE_STRING,
+                           &ITEM_VALUE_STRING_DEFAULT_OPERATIONS));
+    TestCaseVerify(true,
+                   "Ensure after HashMapInsert the map size has increased",
+                   map->size == 1);
+
+    Item *item = HashMapGet(map, "key");
+    TestCaseVerify(true, "Ensure HashMapGet returns a non null Item",
+                   item != NULL);
+    ASSERT_VALUE("key", "value");
+
+    HashMapFree(map);
+}
+
 extern void TestHashMap()
 {
     TestHashMapStatic();
@@ -237,6 +273,9 @@ extern void TestHashMap()
     testHashMapInsert();
     testHashMapGet();
     testHashMapRemove();
+
+    // custom hashfunction to force collisions
+    testCollisionsHashMap();
 
     // complex
     testHashMapComplexInitDefault();
