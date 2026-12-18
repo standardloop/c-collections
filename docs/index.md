@@ -1029,6 +1029,14 @@ u_int32_t HashMapSize(HashMap * map)
 
 ---
 
+### HashMapTotalEntriesCount
+
+```cpp
+u_int64_t HashMapTotalEntriesCount(HashMap * map)
+```
+
+---
+
 ### HashMapFree
 
 ```cpp

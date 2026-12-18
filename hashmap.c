@@ -687,6 +687,15 @@ extern u_int32_t HashMapSize(HashMap *map)
     return 0;
 }
 
+extern u_int64_t HashMapTotalEntriesCount(HashMap *map)
+{
+    if (map != NULL)
+    {
+        return map->size + map->collision_count;
+    }
+    return 0;
+}
+
 extern void HashMapFree(void *map)
 {
     if (map != NULL)

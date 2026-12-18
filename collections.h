@@ -445,6 +445,9 @@ extern HashMap *HashMapComplexInitDefault(void);
 
 extern u_int32_t HashMapSize(HashMap *map);
 
+// adds collision count and size together
+extern u_int64_t HashMapTotalEntriesCount(HashMap *map);
+
 extern void HashMapFree(void *map);
 
 extern u_int32_t HashMapHash(void *map);
