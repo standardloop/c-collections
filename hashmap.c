@@ -234,10 +234,16 @@ extern Item *HashMapGet(HashMap *map, char *key)
     return return_val;
 }
 
+extern void *HashMapGetValueDirect(HashMap *map, char *key)
+{
+    return ItemGetValue(HashMapGet(map, key));
+}
+
 // this function is a bit silly right now
 // a lot of allocations just for a remove
 // in the future, we can just hash the key and check the map to see
-// if there are collisions, we will have to get fancy, but if none it is simple
+// if there are collisions, we will have to get fancy, but if none it is
+// simple
 extern void HashMapRemove(HashMap *map, char *key)
 {
     if (IsHashMapComplex(map))

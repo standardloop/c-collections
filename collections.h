@@ -460,6 +460,7 @@ extern bool HashMapEquivalence(void *map1, void *map2);
 
 extern Item *HashMapComplexGet(HashMap *map, Item *key);
 extern Item *HashMapGet(HashMap *map, char *key);
+extern void *HashMapGetValueDirect(HashMap *map, char *key);
 
 extern void HashMapComplexInsert(HashMap *map, Item *key, Item *value);
 extern void HashMapInsert(HashMap *map, char *key, Item *value);

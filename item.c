@@ -107,6 +107,10 @@ extern bool ItemEquivalence(Item *item1, Item *item2)
 
 extern void *ItemGetValue(Item *item)
 {
+    if (item == NULL || item->value == NULL)
+    {
+        return NULL;
+    }
     return item->value;
 }
 

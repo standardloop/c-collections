@@ -1093,6 +1093,14 @@ Item * HashMapGet(HashMap * map, char * key)
 
 ---
 
+### HashMapGetValueDirect
+
+```cpp
+void * HashMapGetValueDirect(HashMap * map, char * key)
+```
+
+---
+
 ### HashMapComplexInsert
 
 ```cpp
